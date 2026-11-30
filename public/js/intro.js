@@ -1,12 +1,4 @@
-// Plain-words header at the top of each tab: who is talking, what situation it is for, what to do.
-export function introHtml({ id, who, title, hint, aside = "" }) {
-  return `
-    <div class="intro" data-testid="intro-${id}">
-      <div class="intro-top">
-        <span class="intro-who">${who}</span>
-        ${aside}
-      </div>
-      <h1 class="intro-title">${title}</h1>
-      <p class="intro-hint">${hint}</p>
-    </div>`;
+// Top of each tab. The tab bar already names the situation, so only tab controls (e.g. text size) show here.
+export function introHtml({ id, aside = "" }) {
+  return aside ? `<div class="intro intro-bar" data-testid="intro-${id}">${aside}</div>` : "";
 }

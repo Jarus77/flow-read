@@ -39,7 +39,7 @@ p{ font-size:27px; line-height:1.5; color:var(--soft) }
 .ledger .r{ display:grid; grid-template-columns:300px 1fr; gap:48px; padding:24px 0; border-bottom:1px solid var(--rule); align-items:baseline }
 .ledger .k{ font-size:24px; color:var(--muted) }
 .ledger .v{ font-size:28px; line-height:1.45; color:var(--ink) }
-.ledger.big .r{ padding:34px 0 } .ledger.big .v{ font-size:33px } .ledger.big .k{ font-size:26px }
+.ledger.big .r{ padding:28px 0 } .ledger.big .v{ font-size:33px } .ledger.big .k{ font-size:26px }
 
 /* numbers */
 .num{ font-family:"Source Serif 4",Georgia,serif; font-weight:500; font-size:104px; line-height:1; letter-spacing:-.02em }
@@ -74,33 +74,35 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 <!-- 1 TITLE -->
 <section class="slide" style="padding-top:150px">
   <h1>Flow Read</h1>
-  <p class="serif" style="font-size:44px; line-height:1.3; color:var(--ink); margin-top:48px; max-width:1050px">It turns Bengali, Hindi and Hinglish speech into clean, complete English text for deaf and hard-of-hearing people in India. I started building it for my brother.</p>
-  <p style="margin-top:36px; max-width:980px">You could call it the reading side of Wispr Flow: other people talk, and he reads.</p>
+  <p class="serif" style="font-size:72px; line-height:1.1; color:var(--ink); margin-top:44px; max-width:1100px; letter-spacing:-.015em">For deaf and hard-of-hearing<br>people in India</p>
+  <p class="serif" style="font-size:38px; line-height:1.3; color:var(--soft); margin-top:32px; max-width:1050px">It turns the Hindi, Bengali and Hinglish spoken around them into complete English text.</p>
+  <p style="margin-top:36px; max-width:1000px">I'm building it for my brother, who is speech- and hearing-impaired, so he can follow the conversations he is left out of today.</p>
   <p class="small muted" style="position:absolute; left:120px; bottom:72px">Wispr x Scaler HackOS, Round 2. Inspired by Wispr Flow, not affiliated.<br>flow-read-kappa.vercel.app</p>
   <img class="shot" src="img/read-voice-note.png" style="position:absolute; right:150px; top:110px; height:860px">
 </section>
 
 <!-- 2 STORY -->
 <section class="slide">
-  <h2>My brother is speech- and hearing-impaired, and the people around him talk in Bengali, Hindi and Hinglish.</h2>
-  <div class="ledger big" style="max-width:1560px; margin-top:72px">
-    <div class="r"><div class="k">At work</div><div class="v">His employers' WhatsApp group writes in Bengali, Hindi and Hinglish. He copies each message into Google Translate, one by one.</div></div>
-    <div class="r"><div class="k">At home</div><div class="v">Not everyone at home knows sign language, so I write things down for him on paper or on WhatsApp.</div></div>
-    <div class="r"><div class="k">At family events</div><div class="v">He relies on someone to explain what is being said, and he often feels left out.</div></div>
-    <div class="r"><div class="k">Beyond our family</div><div class="v">Many Zomato and Blinkit delivery partners can't hear customer calls. They ask strangers to listen for them.</div></div>
+  <h2>Deaf people in India get left out of conversations that happen in speech.</h2>
+  <p style="margin-top:28px; max-width:1400px">My brother is speech- and hearing-impaired. Everyone around him talks in Bengali, Hindi and Hinglish, and this is where he gets left out.</p>
+  <div class="ledger big" style="max-width:1560px; margin-top:48px">
+    <div class="r"><div class="k">At family events</div><div class="v">He relies on someone to explain what is being said. Often there is no one, and he feels left out.</div></div>
+    <div class="r"><div class="k">At home</div><div class="v">Not everyone at home knows sign language, so we write things down for him on paper or on WhatsApp. It is slow.</div></div>
+    <div class="r"><div class="k">At work</div><div class="v">His employers' WhatsApp group writes in Bengali, Hindi and Hinglish. Every day he copies each message into Google Translate, one by one.</div></div>
+    <div class="r"><div class="k">Deaf delivery partners</div><div class="v">Many Zomato and Blinkit delivery partners can't hear customer calls. They ask strangers to listen for them.</div></div>
   </div>
   <div class="pg">2</div>
 </section>
 
 <!-- 3 PROBLEM -->
 <section class="slide">
-  <h2>Most of this talk is code-mixed, and very little of it is ever written down.</h2>
-  <p style="margin-top:28px; max-width:1360px">It comes as voice notes in the work group, a customer calling with directions, or conversation at the dinner table. Here is what he can use today, and where each one stops.</p>
+  <h2>The speech around a deaf person is code-mixed, and very little of it is ever written down.</h2>
+  <p style="margin-top:28px; max-width:1400px">It comes as voice notes in the work group, a customer calling with directions, or conversation at the dinner table. This is what a deaf person can use today, and where each one stops.</p>
   <div class="ledger" style="margin-top:52px">
-    <div class="r"><div class="k">Dictation tools</div><div class="v">They turn the speaker's voice into the speaker's own text. The person listening isn't part of it.</div></div>
-    <div class="r"><div class="k">Caption apps</div><div class="v">They usually write speech down in the language it was spoken. The people I'm building for read English, so Bengali or Hindi script on screen leaves them where they started.</div></div>
     <div class="r"><div class="k">Sign interpreters</div><div class="v">There are about 250 certified interpreters for millions of deaf people. They are booked in advance, and nobody books one for a 9 pm voice note.</div></div>
-    <div class="r"><div class="k">Copying into Translate</div><div class="v">One message at a time, by hand. It can't open a WhatsApp voice note, and it can't follow a phone call.</div></div>
+    <div class="r"><div class="k">Copying into Translate</div><div class="v">What my brother does now. One message at a time, by hand. It can't open a WhatsApp voice note, and it can't follow a phone call.</div></div>
+    <div class="r"><div class="k">Caption apps</div><div class="v">They usually write speech down in the language it was spoken. The deaf users I'm building for read English, so Bengali or Hindi script on screen leaves them where they started.</div></div>
+    <div class="r"><div class="k">Dictation tools</div><div class="v">They turn the speaker's voice into the speaker's own text. The deaf person listening is left out.</div></div>
   </div>
   <div class="fn">Interpreter count: The World (PRI), "With a deaf community of millions, hearing India is only just beginning to sign", Jan 2017 (~250 certified; other reports cite ~310).</div>
   <div class="pg">3</div>
@@ -108,7 +110,7 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 
 <!-- 4 NUMBERS -->
 <section class="slide">
-  <h2>Millions of people in India have this problem, and about 250 certified interpreters serve all of them.</h2>
+  <h2>India has millions of deaf and hard-of-hearing people, and about 250 certified sign-language interpreters.</h2>
   <div style="display:grid; grid-template-columns:1020px 1fr; gap:100px; margin-top:52px">
     <div style="border-top:1.5px solid var(--ink)">
       <div class="nrow"><div class="num">5.07M</div><p>people with a hearing disability counted in Census 2011, 18.9% of all disabled people. NSS 2018 found 296 per lakh, about 0.3% of the population.</p></div>
@@ -116,10 +118,10 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
       <div class="nrow"><div class="num acc">~250</div><p>certified sign-language interpreters for all of them (estimate).</p></div>
     </div>
     <div style="padding-top:26px">
-      <div class="label">How often it comes up</div>
+      <div class="label">Where they get left out, every day</div>
       <p style="font-size:27px; margin-top:6px">WhatsApp had 53 crore users in India in 2021. Work, family and school groups run on it, voice notes included.</p>
-      <p style="font-size:27px; margin-top:26px">Zomato alone reports 1,000+ hearing- and speech-impaired delivery partners, and customers call them with directions.</p>
-      <p style="font-size:27px; margin-top:26px">Then there is talk at meals, family events, shop counters and site meetings, which he can't follow without someone to explain.</p>
+      <p style="font-size:27px; margin-top:26px">Zomato alone reports 1,000+ hearing- and speech-impaired delivery partners. Customers call them with directions.</p>
+      <p style="font-size:27px; margin-top:26px">Then there is talk at meals, family events, shop counters and site meetings, which a deaf person can't follow without someone to explain.</p>
     </div>
   </div>
   <div class="fn">Census 2011 via MoSPI, "Disabled Persons in India: A Statistical Profile 2016". NSS 76th round (Jul-Dec 2018), Report 583, as cited in Radheshyam et al., BMC Public Health (IIPS). WHO India, World Hearing Day. The World (PRI), 2017. PIB/MeitY, IT Rules 2021 release, 25 Feb 2021. Zomato PwD release, Oct 2025 (afaqs, SME Street).</div>
@@ -128,17 +130,17 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 
 <!-- 5 VOICE FIRST -->
 <section class="slide">
-  <h2>My mum and uncles from Bihar find typing hard, but everyone can speak. So Flow Read works from voice.</h2>
+  <h2>The people around him keep talking as they always do, and he reads every word in English.</h2>
   <div style="display:grid; grid-template-columns:1060px 1fr; gap:100px; margin-top:80px">
     <div>
       <div class="label">A customer says, in Hindi</div>
       <p class="serif" style="font-size:50px; line-height:1.45; color:var(--soft)">"गेट से अंदर आके लेफ्ट साइड मुड़ जाना, मंदिर के बाद वाली बिल्डिंग है।"</p>
-      <div class="label" style="margin-top:64px">He reads</div>
+      <div class="label" style="margin-top:64px">The deaf delivery partner reads</div>
       <p class="serif" style="font-size:66px; line-height:1.25; color:var(--ink)">"Come in through the gate and turn left; it is the building after the temple."</p>
     </div>
     <div style="border-left:1px solid var(--rule); padding-left:48px">
-      <p style="font-size:28px">Voice notes, calls and talk at the table already happen, so nobody has to change how they talk.</p>
-      <p style="font-size:28px; margin-top:30px">The app translates the whole message and doesn't summarise it. Every name, number, floor, time and landmark stays in the English.</p>
+      <p style="font-size:28px">My mum and uncles from Bihar find typing hard, but everyone can speak. With Flow Read, nobody has to change how they talk to him.</p>
+      <p style="font-size:28px; margin-top:30px">He gets the whole message, with every name, number, floor, time and landmark kept in the English.</p>
       <p style="font-size:28px; margin-top:30px">Replies go back as voice too. He taps an English reply and the phone speaks it in Hindi or Bengali, so the hearing person never has to read or type.</p>
     </div>
   </div>
@@ -148,10 +150,10 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 <!-- 6 PRODUCT: MESSAGES -->
 <section class="slide" style="padding-top:88px">
   <div style="position:absolute; left:120px; top:96px; width:790px">
-    <h2 style="font-size:52px">For messages and voice notes, the full English appears under each one.</h2>
-    <p style="margin-top:40px; font-size:27px">These are screens from the working app, using a demo work group. On the left, Ranjit da's message was written in Bengali. On the right, Sunil sent a voice note in Hindi.</p>
-    <p style="margin-top:26px; font-size:27px">Under each one is the whole message in English. The time, the 20 bags of cement and both gate numbers are all kept.</p>
-    <p style="margin-top:26px; font-size:27px">In the web app today, you can also paste a message or upload a voice note. A floating bubble that sits over WhatsApp itself is on the Android roadmap.</p>
+    <h2 style="font-size:52px">He can read his work group's messages and voice notes himself.</h2>
+    <p style="margin-top:40px; font-size:27px">These are screens from the working app with a demo work group. On the left, Ranjit da wrote in Bengali. On the right, Sunil sent a voice note in Hindi, which a deaf person can't hear.</p>
+    <p style="margin-top:26px; font-size:27px">He taps a message and the whole thing appears in English under it, with the time, the 20 bags of cement and both gate numbers kept. This replaces copying each message into Google Translate.</p>
+    <p style="margin-top:26px; font-size:27px">Today he can also paste a message or upload a voice note into the web app. A floating bubble over WhatsApp itself is on the Android roadmap.</p>
   </div>
   <img class="shot" src="img/read-site-group-2.png" style="position:absolute; left:960px; top:96px; height:870px">
   <img class="shot" src="img/read-site-group.png" style="position:absolute; left:1420px; top:96px; height:870px">
@@ -160,17 +162,17 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 
 <!-- 7 PRODUCT: AROUND + CALLS -->
 <section class="slide" style="padding-top:72px">
-  <h2 style="font-size:52px; max-width:1400px">With the phone on the table or on speaker, he reads what people say as they say it.</h2>
+  <h2 style="font-size:52px; max-width:1500px">He can follow the family conversation at the table, and a deaf delivery partner can take a customer's call.</h2>
   <div style="display:grid; grid-template-columns:355px 460px 355px 460px; gap:16px 16px; column-gap:16px; margin-top:40px; align-items:start; justify-content:space-between">
     <img class="shot" src="img/around-table.png" style="width:355px">
     <div style="padding:8px 24px 0 28px">
-      <div class="label">People talking around him</div>
-      <p style="font-size:24px">He taps start and puts the phone down. Large English captions arrive every few seconds, newest at the bottom, with the original line small underneath. In this demo the family switches between Hindi and Bengali.</p>
+      <div class="label">Following the family conversation</div>
+      <p style="font-size:24px">He puts the phone on the table and taps start. Large English captions of what everyone says arrive every few seconds, newest at the bottom, with the original line small underneath. He doesn't have to wait for someone to explain. In this demo the family switches between Hindi and Bengali.</p>
     </div>
     <img class="shot" src="img/call-reply.png" style="width:355px">
     <div style="padding:8px 24px 0 28px">
-      <div class="label">Phone calls</div>
-      <p style="font-size:24px">Built for delivery partners. The customer is on speakerphone and their Hindi becomes English captions. He taps or types a reply in English and the phone speaks it in Hindi, and the screen shows both lines.</p>
+      <div class="label">Taking a customer's call</div>
+      <p style="font-size:24px">The customer is on speakerphone and their Hindi appears as English captions, so he doesn't need a stranger to listen for him. He taps or types a reply in English and the phone speaks it in Hindi. The screen shows both lines.</p>
       <p style="font-size:24px; margin-top:18px">Today this uses the speakerphone and the mic. Capturing real call audio is on the roadmap.</p>
     </div>
   </div>
@@ -180,7 +182,7 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 <!-- 8 HOW IT WORKS -->
 <section class="slide" style="padding-top:88px">
   <h2>Each 4-second chunk of speech takes two API calls.</h2>
-  <div class="label" style="margin-top:72px">Listening: speech to English text</div>
+  <div class="label" style="margin-top:72px">Listening: speech around the deaf user becomes English text</div>
   <div class="steps" style="grid-template-columns:repeat(5,1fr)">
     <div class="s"><div class="n">1</div><b>Mic or voice note</b><span>MediaRecorder in the browser, or an uploaded .opus, .m4a or .mp3 file</span></div>
     <div class="s"><div class="n">2</div><b>About 4 s chunks</b><span>Sent as base64 JSON. Silent chunks are skipped.</span></div>
@@ -188,7 +190,7 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
     <div class="s api"><div class="n">4</div><b>LLM translation</b><span>Full, faithful English that keeps names, numbers, floors, times and landmarks</span></div>
     <div class="s"><div class="n">5</div><b>Caption</b><span>A large English line with the original small underneath</span></div>
   </div>
-  <div class="label" style="margin-top:72px">Replying: an English tap becomes spoken Hindi or Bengali</div>
+  <div class="label" style="margin-top:72px">Replying: the deaf user's English tap becomes spoken Hindi or Bengali</div>
   <div class="steps" style="grid-template-columns:repeat(5,1fr)">
     <div class="s"><div class="n">1</div><b>English reply</b><span>A quick-reply chip or typed text</span></div>
     <div class="s api"><div class="n">2</div><b>LLM translation</b><span>English to the caller's detected language (Hindi by default)</span></div>
@@ -231,7 +233,7 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 
 <!-- 11 UNIT COST -->
 <section class="slide">
-  <h2>A typical user costs about $2.55 a month to serve.</h2>
+  <h2>A typical deaf user costs about $2.55 a month to serve.</h2>
   <div style="display:grid; grid-template-columns:900px 1fr; gap:100px; margin-top:56px">
     <table>
       <tr><th>User</th><th>Use per day</th><th style="text-align:right; padding-right:0">Per month</th></tr>
@@ -276,7 +278,7 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
     </div>
   </div>
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; margin-top:64px; padding-top:28px; border-top:1px solid var(--rule)">
-    <p style="font-size:25px">Individuals use it free up to a fair-use cap. Employers, delivery platforms and CSR programs pay per seat (illustrative ₹299 a month).</p>
+    <p style="font-size:25px">Deaf individuals use it free up to a fair-use cap. Employers, delivery platforms and CSR programs pay per seat (illustrative ₹299 a month).</p>
     <p style="font-size:25px">I'll track weekly active users, minutes captioned per user, translations flagged wrong, replies sent per call, and cost per active user.</p>
   </div>
   <div class="fn">Zomato: 5,000+ PwD delivery partners incl. 1,000+ hearing- and speech-impaired, Oct 2025 (afaqs; SME Street). Blinkit silent store: Outlook Startup. Gig workforce: 7.7M (2020-21), projected 23.5M by 2029-30 (NITI Aayog, June 2022).</div>
@@ -285,11 +287,11 @@ table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } tab
 
 <!-- 13 BUILT + NEXT -->
 <section class="slide">
-  <h2>The web app works today. The roadmap takes it to an Android bubble that sits over WhatsApp.</h2>
+  <h2>The web app works today. Next is an Android bubble that sits over WhatsApp itself.</h2>
   <div style="display:grid; grid-template-columns:700px 1fr; gap:110px; margin-top:56px">
     <div>
       <div class="label">Built</div>
-      <p style="font-size:27px">A working mobile web app for messages and voice notes, people talking around you, and phone calls on speaker.</p>
+      <p style="font-size:27px">A working mobile web app that lets a deaf user read work messages and voice notes, follow people talking around him, and take phone calls on speaker.</p>
       <p style="font-size:27px; margin-top:20px">ElevenLabs Scribe does the speech-to-text and ElevenLabs speaks the replies. Translation runs on a swappable LLM, Gemini Flash by default, with OpenAI or Claude as alternates.</p>
       <p style="font-size:27px; margin-top:20px">It runs from Docker, and the same API runs on Vercel.</p>
       <div style="margin-top:40px; border-top:1.5px solid var(--ink); padding-top:20px">

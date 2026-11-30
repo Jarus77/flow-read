@@ -34,7 +34,7 @@ export function initWelcome(host, { onChoose }) {
     <div class="welcome">
       <button class="icon-btn small welcome-close" type="button" data-testid="welcome-close" aria-label="Close and look around">${icon("close")}</button>
       <h2 id="welcome-title">Flow Read</h2>
-      <p class="welcome-lead">Hindi, Bengali and Hinglish speech around you, turned into English you can read.</p>
+      <p class="welcome-lead">For deaf and hard-of-hearing people. When people around you talk in Hindi, Bengali or Hinglish, Flow Read shows what they say in English, so you can follow along yourself.</p>
       <p class="welcome-ask">What is happening right now?</p>
       ${CHOICES.map((c) => `
         <button class="welcome-choice" type="button" data-view="${c.view}" data-testid="welcome-${c.view}">

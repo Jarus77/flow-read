@@ -1,10 +1,12 @@
 # Flow Read
 
-**Voice is the input. English text is the output.**
+**For deaf and hard-of-hearing people in India.**
 
-Flow Read is the reading side of voice dictation, inspired by Wispr Flow. It is for deaf and hard-of-hearing people in India who read English well. It turns the Bengali, Hindi and Hinglish speech around them (WhatsApp voice notes, family conversations, customer calls) into clean, complete English text. Theme: *Everyday access for all*.
+Most of everyday life in India happens in speech: family functions, work groups full of voice notes, phone calls. For a deaf person who reads English well, the people around them still talk in Hindi, Bengali and Hinglish, so they get left out. Flow Read listens to that speech and shows it as clean, complete English text, so a deaf person can follow the conversation themselves instead of waiting for someone to explain. Theme: *Everyday access for all*.
 
-The founder's brother is speech- and hearing-impaired. His employers' WhatsApp group writes in Bengali, Hindi and Hinglish, and every day he copies each message into Google Translate. At home not everyone knows sign language, so at family events he often has no one to explain what is being said.
+I'm building it for my brother, who is speech- and hearing-impaired. At family events he relies on someone to explain what is being said, and often there is no one, so he feels left out. At home not everyone knows sign language, so we write things on paper or on WhatsApp. At work, his employers' WhatsApp group is in Bengali, Hindi and Hinglish, and every day he copies each message into Google Translate. Many deaf delivery partners have the same problem with customer calls and ask strangers to listen for them.
+
+Voice is the input because the people around him can all speak, even those who find typing hard. English text is the output.
 
 - Demo video: <!-- VIDEO_LINK -->
 - Live app: https://flow-read-kappa.vercel.app
