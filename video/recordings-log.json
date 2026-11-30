@@ -2,30 +2,30 @@
   "slots": {
     "read": {
       "slot": "read",
-      "recordedAt": "2026-11-30T13:20:22.399Z",
+      "recordedAt": "2026-11-30T13:42:46.064Z",
       "slotLength": 40.6,
       "mp4": "video/public/recordings/read.mp4",
       "mp4Duration": 41.6,
       "rawWebm": "video/out/recordings-raw/read.webm",
-      "rawDuration": 44.96,
+      "rawDuration": 45.08,
       "leadIn": {
-        "used": 2.84,
-        "syncFlash": 2.84,
-        "clock": 2.86,
-        "endAligned": 2.86
+        "used": 2.92,
+        "syncFlash": 2.92,
+        "clock": 2.95,
+        "endAligned": 2.97
       },
       "actions": [
         {
           "t": 5.5,
           "action": "tap Flow bubble",
           "actual": 5.5,
-          "done": 5.66
+          "done": 5.64
         },
         {
           "t": 7,
           "action": "tap m1 (Ranjit da, Bengali)",
-          "actual": 7.01,
-          "done": 7.06
+          "actual": 7,
+          "done": 7.07
         },
         {
           "t": 10,
@@ -43,27 +43,27 @@
           "t": 17.9,
           "action": "tap m2 voice note (play)",
           "actual": 17.91,
-          "done": 17.98
+          "done": 18
         },
         {
           "t": 29.6,
           "action": "scroll m7 into view",
           "actual": 29.61,
-          "done": 29.61
+          "done": 29.63
         },
         {
           "t": 32,
           "action": "tap m7 voice note (play)",
-          "actual": 32,
-          "done": 32.04
+          "actual": 32.01,
+          "done": 32.1
         }
       ],
       "api": [
         {
-          "start": -2.57,
-          "end": -2.56,
+          "start": -2.62,
+          "end": -2.58,
           "path": "/api/health",
-          "latency": 0.01,
+          "latency": 0.04,
           "status": 200,
           "ok": true,
           "stt": "elevenlabs",
@@ -71,43 +71,43 @@
           "tts": "elevenlabs"
         },
         {
-          "start": 7.06,
-          "end": 9.28,
+          "start": 7.07,
+          "end": 9.1,
           "path": "/api/translate",
-          "latency": 2.22,
+          "latency": 2.04,
           "status": 200,
           "ok": true,
-          "english": "Today at 10:30 everyone should come to the site at Salt Lake Sector V. The lift work will start on the third floor."
+          "english": "Today at ten thirty everyone come to the Salt Lake Sector V site. The lift work will start on the third floor."
         },
         {
           "start": 10.05,
-          "end": 10.73,
+          "end": 11.03,
           "path": "/api/translate",
-          "latency": 0.68,
+          "latency": 0.98,
           "status": 200,
           "ok": true,
-          "english": "Come to the site tomorrow at 9 o'clock, the cement order for 40 bags is confirmed. I will send the bill on WhatsApp."
+          "english": "Come to the site tomorrow at 9 o'clock, the cement order for 40 bags has been confirmed. I will send the bill on WhatsApp."
         },
         {
-          "start": 18,
-          "end": 20,
+          "start": 18.02,
+          "end": 19.87,
           "path": "/api/transcribe",
-          "latency": 2.01,
+          "latency": 1.85,
           "status": 200,
           "ok": true,
-          "original": "भैया, सीमेंट के 20 बोरे आज दोपहर 2:00 बजे तक आ जाएंगे। gate number दो पर उतरवाना, एक number वाला gate बंद है।",
-          "english": "Brother, 20 bags of cement will arrive today by 2:00 PM. Get them unloaded at gate number two, gate number one is closed.",
+          "original": "भैया cement के 20 बोरे आज दोपहर 2:00 बजे तक आ जाएंगे। gate number दो पर उतरवाना एक number वाला gate बंद है।",
+          "english": "Brother, 20 bags of cement will arrive today by 2:00 PM. Have them unloaded at gate number two, gate number one is closed.",
           "language": "hi"
         },
         {
-          "start": 32.07,
-          "end": 34.17,
+          "start": 32.11,
+          "end": 34.02,
           "path": "/api/transcribe",
-          "latency": 2.1,
+          "latency": 1.91,
           "status": 200,
           "ok": true,
           "original": "শোনো, কাল সকাল আটটায় Plumber আসবে। তুমি চাবিটা নিয়ে সাড়ে সাতটার মধ্যে চলে এসো। আমার আসতে একটু দেরি হবে।",
-          "english": "Listen, the plumber is coming tomorrow morning at eight o'clock. You take the key and come by half past seven. I will be a little late arriving.",
+          "english": "Listen, the plumber will come tomorrow morning at 8 o'clock. You take the key and come by 7:30. I will be a little late in coming.",
           "language": "bn"
         }
       ],
@@ -120,53 +120,53 @@
           "text": "READING…"
         },
         {
-          "t": 9.28,
+          "t": 9.11,
           "type": "translation",
           "id": "m1",
           "state": "done",
-          "text": "ENGLISH · FROM BENGALI Today at 10:30 everyone should come to the site at Salt Lake Sector V. The lift work will start on the third floor."
+          "text": "ENGLISH · FROM BENGALI Today at ten thirty everyone come to the Salt Lake Sector V site. The lift work will start on the third floor."
         },
         {
-          "t": 10.05,
+          "t": 10.04,
           "type": "translation",
           "id": "m3",
           "state": "loading",
           "text": "READING…"
         },
         {
-          "t": 10.73,
+          "t": 11.03,
           "type": "translation",
           "id": "m3",
           "state": "done",
-          "text": "ENGLISH · FROM MIXED Come to the site tomorrow at 9 o'clock, the cement order for 40 bags is confirmed. I will send the bill on WhatsApp."
+          "text": "ENGLISH · FROM MIXED Come to the site tomorrow at 9 o'clock, the cement order for 40 bags has been confirmed. I will send the bill on WhatsApp."
         },
         {
-          "t": 17.96,
+          "t": 17.97,
           "type": "translation",
           "id": "m2",
           "state": "loading",
           "text": "READING…"
         },
         {
-          "t": 20.01,
+          "t": 19.88,
           "type": "translation",
           "id": "m2",
           "state": "done",
-          "text": "ENGLISH · FROM HINDI Brother, 20 bags of cement will arrive today by 2:00 PM. Get them unloaded at gate number two, gate number one is closed. भैया, सीमेंट के 20 बोरे आज दोपहर 2:00 बजे तक आ जाएंगे। gate number दो पर उतरवाना, एक number वाला gate बंद है।"
+          "text": "ENGLISH · FROM HINDI Brother, 20 bags of cement will arrive today by 2:00 PM. Have them unloaded at gate number two, gate number one is closed. भैया cement के 20 बोरे आज दोपहर 2:00 बजे तक आ जाएंगे। gate number दो पर उतरवाना एक number वाला gate बंद है।"
         },
         {
-          "t": 32.04,
+          "t": 32.08,
           "type": "translation",
           "id": "m7",
           "state": "loading",
           "text": "READING…"
         },
         {
-          "t": 34.17,
+          "t": 34.03,
           "type": "translation",
           "id": "m7",
           "state": "done",
-          "text": "ENGLISH · FROM BENGALI Listen, the plumber is coming tomorrow morning at eight o'clock. You take the key and come by half past seven. I will be a little late arriving. শোনো, কাল সকাল আটটায় Plumber আসবে। তুমি চাবিটা নিয়ে সাড়ে সাতটার মধ্যে চলে এসো। আমার আসতে একটু দেরি হবে।"
+          "text": "ENGLISH · FROM BENGALI Listen, the plumber will come tomorrow morning at 8 o'clock. You take the key and come by 7:30. I will be a little late in coming. শোনো, কাল সকাল আটটায় Plumber আসবে। তুমি চাবিটা নিয়ে সাড়ে সাতটার মধ্যে চলে এসো। আমার আসতে একটু দেরি হবে।"
         }
       ],
       "serverLog": [
@@ -176,98 +176,98 @@
         {
           "name": "m1 result shown by 10.5",
           "ok": true,
-          "detail": "done at 9.28 s"
+          "detail": "done at 9.11 s"
         },
         {
           "name": "m1 shows English",
           "ok": true,
-          "detail": "ENGLISH · FROM BENGALI Today at 10:30 everyone should come to the site at Salt Lake Sector V. The lift work will start o"
+          "detail": "ENGLISH · FROM BENGALI Today at ten thirty everyone come to the Salt Lake Sector V site. The lift work will start on the"
         },
         {
           "name": "m3 result shown by 13",
           "ok": true,
-          "detail": "done at 10.73 s"
+          "detail": "done at 11.03 s"
         },
         {
           "name": "m3 shows English",
           "ok": true,
-          "detail": "ENGLISH · FROM MIXED Come to the site tomorrow at 9 o'clock, the cement order for 40 bags is confirmed. I will send the "
+          "detail": "ENGLISH · FROM MIXED Come to the site tomorrow at 9 o'clock, the cement order for 40 bags has been confirmed. I will sen"
         },
         {
           "name": "m2 result shown by 28.2",
           "ok": true,
-          "detail": "done at 20.01 s"
+          "detail": "done at 19.88 s"
         },
         {
           "name": "m2 shows English",
           "ok": true,
-          "detail": "ENGLISH · FROM HINDI Brother, 20 bags of cement will arrive today by 2:00 PM. Get them unloaded at gate number two, gate"
+          "detail": "ENGLISH · FROM HINDI Brother, 20 bags of cement will arrive today by 2:00 PM. Have them unloaded at gate number two, gat"
         },
         {
           "name": "m7 result shown by 40.6",
           "ok": true,
-          "detail": "done at 34.17 s"
+          "detail": "done at 34.03 s"
         },
         {
           "name": "m7 shows English",
           "ok": true,
-          "detail": "ENGLISH · FROM BENGALI Listen, the plumber is coming tomorrow morning at eight o'clock. You take the key and come by hal"
+          "detail": "ENGLISH · FROM BENGALI Listen, the plumber will come tomorrow morning at 8 o'clock. You take the key and come by 7:30. I"
         }
       ],
       "warnings": []
     },
     "live": {
       "slot": "live",
-      "recordedAt": "2026-11-30T13:22:54.713Z",
+      "recordedAt": "2026-11-30T13:43:33.238Z",
       "slotLength": 33.2,
       "mp4": "video/public/recordings/live.mp4",
       "mp4Duration": 34.17,
       "rawWebm": "video/out/recordings-raw/live.webm",
-      "rawDuration": 37.48,
+      "rawDuration": 37.88,
       "leadIn": {
-        "used": 2.74,
-        "syncFlash": 2.74,
-        "clock": 2.78,
-        "endAligned": 2.78
+        "used": 3.09,
+        "syncFlash": 3.09,
+        "clock": 3.13,
+        "endAligned": 3.17
       },
       "actions": [
         {
           "t": 5.3,
           "action": "tap Start (mic opens at 5.8)",
-          "micLatency": 0.44,
-          "reanchor": -0.06,
-          "actual": 5.36,
-          "done": 5.52
+          "micLatency": 0.78,
+          "reanchor": 0.29,
+          "actual": 5.02,
+          "done": 5.21
         }
       ],
       "api": [
         {
-          "start": -2.47,
-          "end": -2.46,
+          "start": -2.8,
+          "end": -2.79,
           "path": "/api/health",
-          "latency": 0.02,
+          "latency": 0.01,
           "status": 200,
           "ok": true,
           "stt": "elevenlabs",
-          "translate": "openai",
+          "translate": "gemini",
           "tts": "elevenlabs"
         },
         {
-          "start": 10.91,
-          "end": 13.77,
+          "start": 11,
+          "end": 12.85,
           "path": "/api/transcribe",
-          "latency": 2.86,
+          "latency": 1.84,
           "status": 200,
           "ok": true,
-          "original": "बेटा इतवार को पिंकी दीदी की शादी है।",
-          "english": "Son, Pinky didi's wedding is on Sunday.",
+          "original": "बेटा, इतवार को पिंकी दीदी की शादी है।",
+          "english": "Son, Pinky Didi's wedding is on Sunday.",
           "language": "hi"
         },
         {
-          "start": 13.81,
-          "end": 15.27,
+          "start": 13.62,
+          "end": 14.88,
           "path": "/api/transcribe",
-          "latency": 1.46,
+          "latency": 1.26,
           "status": 200,
           "ok": true,
           "original": "हम सब सुबह 7:00 बजे निकलेंगे।",
@@ -275,31 +275,31 @@
           "language": "hi"
         },
         {
-          "start": 19.31,
-          "end": 21.14,
+          "start": 19.33,
+          "end": 20.97,
           "path": "/api/transcribe",
-          "latency": 1.84,
+          "latency": 1.64,
           "status": 200,
           "ok": true,
           "original": "नानी की तबीयत ठीक नहीं है। उनसे धीरे-धीरे और प्यार से मिलना।",
-          "english": "Nani's health is not well. Meet her slowly and with love.",
+          "english": "Nani's health is not good. Meet her slowly and with love.",
           "language": "hi"
         },
         {
-          "start": 24.43,
-          "end": 26.23,
+          "start": 24.42,
+          "end": 26.03,
           "path": "/api/transcribe",
-          "latency": 1.8,
+          "latency": 1.61,
           "status": 200,
           "ok": true,
-          "original": "খাওয়ার পরে আমরা সবাই একসাথে ছবি তুলব। তুমি আগে চলে যেও না",
-          "english": "After eating, we will all take a photo together. Do not leave early.",
+          "original": "খাওয়ার পরে আমরা সবাই একসাথে ছবি তুলবো। তুমি আগে চলে যেও না",
+          "english": "We will all take a photo together after eating. Do not leave early.",
           "language": "bn"
         }
       ],
       "events": [
         {
-          "t": 5.49,
+          "t": 5.17,
           "type": "gum-call"
         },
         {
@@ -311,88 +311,90 @@
           "type": "chunk-start"
         },
         {
-          "t": 7.09,
+          "t": 7.1,
           "type": "mic-onset",
-          "sinceOpen": 1.293
+          "sinceOpen": 1.295
         },
         {
-          "t": 8.21,
+          "t": 8.22,
           "type": "mic-onset",
-          "sinceOpen": 2.414
+          "sinceOpen": 2.415
         },
         {
-          "t": 10.9,
+          "t": 10.91,
           "type": "chunk-start"
         },
         {
-          "t": 11.17,
+          "t": 11.18,
           "type": "mic-onset",
-          "sinceOpen": 5.372
+          "sinceOpen": 5.375
         },
         {
-          "t": 13.61,
-          "type": "chunk-start"
-        },
-        {
-          "t": 13.8,
+          "t": 12.89,
           "type": "caption",
-          "text": "Son, Pinky didi's wedding is on Sunday. HINDIबेटा इतवार को पिंकी दीदी की शादी है।"
+          "text": "Son, Pinky Didi's wedding is on Sunday. HINDIबेटा, इतवार को पिंकी दीदी की शादी है।"
+        },
+        {
+          "t": 13.62,
+          "type": "chunk-start"
         },
         {
           "t": 14.23,
           "type": "mic-onset",
-          "sinceOpen": 8.432
+          "sinceOpen": 8.434
         },
         {
-          "t": 15.27,
+          "t": 14.89,
           "type": "caption",
           "text": "We will all leave at 7:00 AM. HINDIहम सब सुबह 7:00 बजे निकलेंगे।"
         },
         {
           "t": 16.45,
           "type": "mic-onset",
-          "sinceOpen": 10.652
+          "sinceOpen": 10.654
         },
         {
-          "t": 19.3,
+          "t": 19.32,
           "type": "chunk-start"
         },
         {
           "t": 19.93,
           "type": "mic-onset",
-          "sinceOpen": 14.131
+          "sinceOpen": 14.133
         },
         {
-          "t": 21.15,
+          "t": 20.97,
           "type": "caption",
-          "text": "Nani's health is not well. Meet her slowly and with love. HINDIनानी की तबीयत ठीक नहीं है। उनसे धीरे-धीरे और प्यार से मिलना।"
+          "text": "Nani's health is not good. Meet her slowly and with love. HINDIनानी की तबीयत ठीक नहीं है। उनसे धीरे-धीरे और प्यार से मिलना।"
         },
         {
           "t": 22.73,
           "type": "mic-onset",
-          "sinceOpen": 16.93
+          "sinceOpen": 16.934
         },
         {
-          "t": 24.41,
+          "t": 24.42,
           "type": "chunk-start"
         },
         {
-          "t": 26.23,
+          "t": 26.04,
           "type": "caption",
-          "text": "After eating, we will all take a photo together. Do not leave early. BENGALIখাওয়ার পরে আমরা সবাই একসাথে ছবি তুলব। তুমি আগে চলে যেও না"
+          "text": "We will all take a photo together after eating. Do not leave early. BENGALIখাওয়ার পরে আমরা সবাই একসাথে ছবি তুলবো। তুমি আগে চলে যেও না"
         },
         {
-          "t": 28.43,
+          "t": 28.44,
           "type": "chunk-start"
         },
         {
           "t": 32.45,
           "type": "chunk-start"
+        },
+        {
+          "t": 36.49,
+          "type": "chunk-start"
         }
       ],
-      "serverLog": [
-        "[chain] openai failed: OpenAI account is out of credits or billing is inactive."
-      ],
+      "serverLog": [],
       "checks": [
         {
           "name": "mic opens at 5.8",
@@ -402,72 +404,72 @@
         {
           "name": "speech 1 heard at 7",
           "ok": true,
-          "detail": "heard at 7.09 s (1.293 s after mic open)"
+          "detail": "heard at 7.1 s (1.295 s after mic open)"
         },
         {
           "name": "speech 2 heard at 14.1",
           "ok": true,
-          "detail": "heard at 14.23 s (8.432 s after mic open)"
+          "detail": "heard at 14.23 s (8.434 s after mic open)"
         },
         {
           "name": "speech 3 heard at 19.8",
           "ok": true,
-          "detail": "heard at 19.93 s (14.131 s after mic open)"
+          "detail": "heard at 19.93 s (14.133 s after mic open)"
         },
         {
           "name": "first caption",
           "ok": true,
-          "detail": "at 13.8 s"
+          "detail": "at 12.89 s"
         },
         {
           "name": "captions on screen by 32.4",
           "ok": true,
-          "detail": "4 (13.8, 15.27, 21.15, 26.23)"
+          "detail": "4 (12.89, 14.89, 20.97, 26.04)"
         },
         {
           "name": "captions show English",
           "ok": true,
-          "detail": "Son, Pinky didi's wedding is on Sunday. HINDIबेटा इतवार को प | We will all leave at 7:00 AM. HINDIहम सब सुबह 7:00 बजे निकले | Nani's health is not well. Meet her slowly and with love. HI | After eating, we will all take a photo together. Do not leav"
+          "detail": "Son, Pinky Didi's wedding is on Sunday. HINDIबेटा, इतवार को  | We will all leave at 7:00 AM. HINDIहम सब सुबह 7:00 बजे निकले | Nani's health is not good. Meet her slowly and with love. HI | We will all take a photo together after eating. Do not leave"
         }
       ],
       "warnings": []
     },
     "call": {
       "slot": "call",
-      "recordedAt": "2026-11-30T13:23:37.263Z",
+      "recordedAt": "2026-11-30T13:44:17.922Z",
       "slotLength": 34.3,
       "mp4": "video/public/recordings/call.mp4",
       "mp4Duration": 35.27,
       "rawWebm": "video/out/recordings-raw/call.webm",
-      "rawDuration": 39.44,
+      "rawDuration": 40.64,
       "leadIn": {
-        "used": 2.54,
-        "syncFlash": 2.54,
-        "clock": 2.58,
-        "endAligned": 3.64
+        "used": 3.09,
+        "syncFlash": 3.09,
+        "clock": 3.09,
+        "endAligned": 4.84
       },
       "actions": [
         {
           "t": 1.5,
           "action": "tap Listen (mic opens at 2.0)",
-          "micLatency": 0.28,
-          "reanchor": -0.22,
-          "actual": 1.72,
-          "done": 1.85
+          "micLatency": 0.68,
+          "reanchor": 0.21,
+          "actual": 1.32,
+          "done": 1.63
         },
         {
           "t": 22,
           "action": "tap reply chip 0 (I'm at the gate)",
           "actual": 22,
-          "done": 22.04
+          "done": 22.1
         }
       ],
       "api": [
         {
-          "start": -2.34,
-          "end": -2.27,
+          "start": -2.8,
+          "end": -2.74,
           "path": "/api/health",
-          "latency": 0.06,
+          "latency": 0.07,
           "status": 200,
           "ok": true,
           "stt": "elevenlabs",
@@ -475,32 +477,32 @@
           "tts": "elevenlabs"
         },
         {
-          "start": 13.47,
-          "end": 15.25,
+          "start": 13.57,
+          "end": 15.51,
           "path": "/api/transcribe",
-          "latency": 1.78,
+          "latency": 1.94,
           "status": 200,
           "ok": true,
           "original": "Hello भैया। हाँ, मैंने ही order किया है third floor B wing.",
-          "english": "Hello bhaiya. Yes, I am the one who ordered it, third floor B wing.",
+          "english": "Hello bhaiyya. Yes, I am the one who ordered, third floor B wing.",
           "language": "hi"
         },
         {
-          "start": 17.96,
-          "end": 20.06,
+          "start": 18.05,
+          "end": 20.93,
           "path": "/api/transcribe",
-          "latency": 2.1,
+          "latency": 2.89,
           "status": 200,
           "ok": true,
           "original": "अ, gate से अंदर आकर left side मुड़ जाना। मंदिर के बाद वाली building है।",
-          "english": "Um, come in from the gate and turn left. It's the building after the temple.",
+          "english": "Ah, come inside through the gate and turn left. It is the building after the temple.",
           "language": "hi"
         },
         {
-          "start": 20.66,
-          "end": 21.97,
+          "start": 21.07,
+          "end": 22.61,
           "path": "/api/transcribe",
-          "latency": 1.3,
+          "latency": 1.55,
           "status": 200,
           "ok": true,
           "original": "Lift खराब है, सीढ़ी से आना पड़ेगा।",
@@ -508,30 +510,30 @@
           "language": "hi"
         },
         {
-          "start": 22.04,
-          "end": 23.07,
+          "start": 22.1,
+          "end": 23.54,
           "path": "/api/reply",
-          "latency": 1.03,
+          "latency": 1.45,
           "status": 200,
           "ok": true,
-          "audioBase64Chars": 27364,
-          "translated": "मैं gate पर हूँ।"
+          "audioBase64Chars": 46868,
+          "translated": "नमस्ते, मैं gate पर आ गया हूँ।"
         },
         {
-          "start": 30.55,
-          "end": 32.08,
+          "start": 30.64,
+          "end": 32.46,
           "path": "/api/transcribe",
-          "latency": 1.53,
+          "latency": 1.82,
           "status": 200,
           "ok": true,
           "original": "अच्छा guard को बोलो flat 302 वो अंदर आने देगा।",
-          "english": "Okay, tell the guard about flat 302, he will let them inside.",
+          "english": "Okay, tell the guard about flat 302, he will let you inside.",
           "language": "hi"
         }
       ],
       "events": [
         {
-          "t": 1.82,
+          "t": 1.57,
           "type": "gum-call"
         },
         {
@@ -539,86 +541,86 @@
           "type": "gum-open"
         },
         {
-          "t": 2.01,
+          "t": 2.03,
           "type": "chunk-start"
         },
         {
-          "t": 6.03,
+          "t": 6.07,
           "type": "chunk-start"
         },
         {
-          "t": 9.89,
+          "t": 9.91,
           "type": "mic-onset",
-          "sinceOpen": 7.888
+          "sinceOpen": 7.913
         },
         {
-          "t": 13.46,
+          "t": 13.5,
           "type": "chunk-start"
         },
         {
-          "t": 13.83,
+          "t": 13.85,
           "type": "mic-onset",
-          "sinceOpen": 11.828
+          "sinceOpen": 11.853
         },
         {
-          "t": 15.28,
+          "t": 15.62,
           "type": "call-caption",
-          "text": "CUSTOMER Hello bhaiya. Yes, I am the one who ordered it, third floor B wing. Hello भैया। हाँ, मैंने ही order किया है third floor B wing."
+          "text": "CUSTOMER Hello bhaiyya. Yes, I am the one who ordered, third floor B wing. Hello भैया। हाँ, मैंने ही order किया है third floor B wing."
         },
         {
-          "t": 17.96,
+          "t": 18.01,
           "type": "chunk-start"
         },
         {
-          "t": 18.03,
+          "t": 18.07,
           "type": "mic-onset",
-          "sinceOpen": 16.028
+          "sinceOpen": 16.073
         },
         {
-          "t": 20.06,
-          "type": "call-caption",
-          "text": "CUSTOMER Um, come in from the gate and turn left. It's the building after the temple. अ, gate से अंदर आकर left side मुड़ जाना। मंदिर के बाद वाली building है।"
-        },
-        {
-          "t": 20.66,
+          "t": 20.76,
           "type": "chunk-start"
         },
         {
-          "t": 21.97,
+          "t": 20.99,
+          "type": "call-caption",
+          "text": "CUSTOMER Ah, come inside through the gate and turn left. It is the building after the temple. अ, gate से अंदर आकर left side मुड़ जाना। मंदिर के बाद वाली building है।"
+        },
+        {
+          "t": 22.61,
           "type": "call-caption",
           "text": "CUSTOMER The lift is broken, you will have to come by the stairs. Lift खराब है, सीढ़ी से आना पड़ेगा।"
         },
         {
-          "t": 23.07,
+          "t": 23.57,
           "type": "reply-audio",
-          "base64Chars": 27387
+          "base64Chars": 46891
         },
         {
-          "t": 23.07,
+          "t": 23.57,
           "type": "reply-shown",
           "error": false,
-          "text": "मैं gate पर हूँ।"
+          "text": "नमस्ते, मैं gate पर आ गया हूँ।"
         },
         {
-          "t": 24.67,
+          "t": 24.75,
           "type": "chunk-start"
         },
         {
-          "t": 27.21,
+          "t": 27.23,
           "type": "mic-onset",
-          "sinceOpen": 25.207
+          "sinceOpen": 25.232
         },
         {
-          "t": 30.54,
+          "t": 30.59,
           "type": "chunk-start"
         },
         {
-          "t": 32.08,
+          "t": 32.47,
           "type": "call-caption",
-          "text": "CUSTOMER Okay, tell the guard about flat 302, he will let them inside. अच्छा guard को बोलो flat 302 वो अंदर आने देगा।"
+          "text": "CUSTOMER Okay, tell the guard about flat 302, he will let you inside. अच्छा guard को बोलो flat 302 वो अंदर आने देगा।"
         },
         {
-          "t": 34.55,
+          "t": 34.6,
           "type": "chunk-start"
         }
       ],
@@ -632,17 +634,17 @@
         {
           "name": "speech 1 heard at 9.8",
           "ok": true,
-          "detail": "heard at 9.89 s (7.888 s after mic open)"
+          "detail": "heard at 9.91 s (7.913 s after mic open)"
         },
         {
           "name": "speech 2 heard at 13.8",
           "ok": true,
-          "detail": "heard at 13.83 s (11.828 s after mic open)"
+          "detail": "heard at 13.85 s (11.853 s after mic open)"
         },
         {
           "name": "speech 3 heard at 27.1",
           "ok": true,
-          "detail": "heard at 27.21 s (25.207 s after mic open)"
+          "detail": "heard at 27.23 s (25.232 s after mic open)"
         },
         {
           "name": "one reply request",
@@ -652,26 +654,26 @@
         {
           "name": "reply shown by 25.0",
           "ok": true,
-          "detail": "at 23.07 s: मैं gate पर हूँ।"
+          "detail": "at 23.57 s: नमस्ते, मैं gate पर आ गया हूँ।"
         },
         {
           "name": "reply lands before echo guard eats customer-3 chunk",
           "ok": true,
-          "detail": "reply 23.07 s + 0.3 vs chunk start 24.67 s"
+          "detail": "reply 23.57 s + 0.3 vs chunk start 24.75 s"
         },
         {
           "name": "customer-3 caption by 33.3",
           "ok": true,
-          "detail": "15.28, 20.06, 21.97, 32.08"
+          "detail": "15.62, 20.99, 22.61, 32.47"
         },
         {
           "name": "captions show English",
           "ok": true,
-          "detail": "CUSTOMER Hello bhaiya. Yes, I am the one who ordered it, thi | CUSTOMER Um, come in from the gate and turn left. It's the b | CUSTOMER The lift is broken, you will have to come by the st | CUSTOMER Okay, tell the guard about flat 302, he will let th"
+          "detail": "CUSTOMER Hello bhaiyya. Yes, I am the one who ordered, third | CUSTOMER Ah, come inside through the gate and turn left. It  | CUSTOMER The lift is broken, you will have to come by the st | CUSTOMER Okay, tell the guard about flat 302, he will let yo"
         }
       ],
       "warnings": []
     }
   },
-  "updatedAt": "2026-11-30T13:23:37.338Z"
+  "updatedAt": "2026-11-30T13:44:18.003Z"
 }

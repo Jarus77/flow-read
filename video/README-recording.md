@@ -49,7 +49,7 @@ The raw clips are in `samples/*.wav` (16 kHz mono) and `public/samples/*.mp3`. T
 in `samples/manifest.json`. Regenerate the mic tracks after any timing change with
 `node scripts/make-mic-tracks.mjs`; it also prints this timeline.
 
-## Slot 1: read.mp4 (40.6 s, video 0:35.0-1:15.6)
+## Slot 1: read.mp4 (40.6 s, video 1:20.4-2:01.0)
 
 Read tab, "Kolkata Site Team" chat from `public/demo-chat.json`. Reading mode is off at t = 0. No mic.
 
@@ -62,7 +62,7 @@ Read tab, "Kolkata Site Team" chat from `public/demo-chat.json`. Reading mode is
 | 32.0-38.5 | Audio: `ranjit-voice-note` (Bengali, 6.6 s) | Tap m7 at 32.0. English should appear before 40.6. |
 | 38.5-40.6 | (hold) | Leave both voice-note translations on screen. |
 
-## Slot 2: live.mp4 (33.2 s, video 1:15.6-1:48.8)
+## Slot 2: live.mp4 (33.2 s, video 0:47.3-1:20.4; plays first)
 
 Live tab. Mic track `recording-audio/live-mic.wav`, mic opens at scene t = 5.8.
 
@@ -78,7 +78,7 @@ Live tab. Mic track `recording-audio/live-mic.wav`, mic opens at scene t = 5.8.
 In the mic WAV the clips start at 1.2, 8.3 and 14.0 s (the same offsets from mic open as before, so chunking
 is unchanged). `live-family-2` (blue kurta) is generated but cut from the video to fit the runtime.
 
-## Slot 3: call.mp4 (34.3 s, video 1:48.8-2:23.0)
+## Slot 3: call.mp4 (34.3 s, video 2:01.0-2:35.2)
 
 Call tab ("Customer · +91 98xxx"). Mic track `recording-audio/call-mic.wav`, mic opens at scene t = 2.0.
 Target language for replies: Hindi.

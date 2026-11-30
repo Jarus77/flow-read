@@ -9,9 +9,9 @@
     {
      "kind": "narration",
      "id": "n01-hook",
-     "text": "मेरा भाई सुन और बोल नहीं सकता, पर English अच्छे से पढ़ लेता है। वो जहाँ काम करता है, उनका WhatsApp group Bengali, Hindi और Hinglish में चलता है। तो रोज़ वो हर message copy करके Google Translate में डालता है, एक-एक करके।",
-     "en": "My brother can't hear or speak, but he reads English well. The people he works for run a WhatsApp group in Bengali, Hindi and Hinglish. So every day he copies each message into Google Translate, one by one.",
-     "roman": "Mera bhai sun aur bol nahi sakta, par English achhe se padh leta hai. Woh jahan kaam karta hai, unka WhatsApp group Bengali, Hindi aur Hinglish mein chalta hai. Toh roz woh har message copy karke Google Translate mein daalta hai, ek-ek karke."
+     "text": "मेरा भाई deaf है। English अच्छे से पढ़ लेता है, पर family functions में सब बोल के बात करते हैं, और वो wait करता है कि कोई उसे समझाए। अक्सर कोई नहीं होता, और वो left out feel करता है।",
+     "en": "My brother is deaf. He reads English well, but at family functions everyone talks out loud, and he waits for someone to explain. Often there's no one, and he feels left out.",
+     "roman": "Mera bhai deaf hai. English achhe se padh leta hai, par family functions mein sab bol ke baat karte hain, aur woh wait karta hai ki koi use samjhaaye. Aksar koi nahi hota, aur woh left out feel karta hai."
     }
    ]
   },
@@ -23,9 +23,64 @@
     {
      "kind": "narration",
      "id": "n02-problem",
-     "text": "घर पे भी सब sign language नहीं जानते, तो मैं उसे paper पे या WhatsApp पे लिख के बताता हूँ। Family functions में अक्सर कोई समझाने वाला नहीं होता, और वो अकेला पड़ जाता है। Wispr Flow लिखने वाले की मदद करता है। मुझे पढ़ने वाले के लिए कुछ चाहिए था, तो Flow Read बनाया।",
-     "en": "Not everyone at home knows sign language either, so I write things down for him, on paper or on WhatsApp. At family functions there's often no one to explain, and he gets left out. Wispr Flow helps the person who writes. I wanted something for the person who reads, so I made Flow Read.",
-     "roman": "Ghar pe bhi sab sign language nahi jaante, toh main use paper pe ya WhatsApp pe likh ke batata hoon. Family functions mein aksar koi samjhaane wala nahi hota, aur woh akela pad jaata hai. Wispr Flow likhne wale ki madad karta hai. Mujhe padhne wale ke liye kuch chahiye tha, toh Flow Read banaya."
+     "text": "घर पे सब sign language नहीं जानते, तो हम paper पे या WhatsApp पे लिख के बात करते हैं, जो slow है। काम के WhatsApp group में Bengali, Hindi, Hinglish के messages और voice notes आते हैं, तो वो रोज़ Google Translate में copy-paste करता है। बहुत से deaf delivery partners customer का call नहीं ले पाते, और किसी अनजान से सुनने को बोलते हैं। India में बहुत से deaf लोग English पढ़ लेते हैं, पर आस-पास सब Hindi, Bengali या Hinglish बोलते हैं। Flow Read वो बातें English text में दिखाता है।",
+     "en": "Not everyone at home knows sign language, so we write on paper or on WhatsApp, which is slow. His work WhatsApp group is in Bengali, Hindi and Hinglish, with voice notes too, so every day he copy-pastes them into Google Translate. Many deaf delivery partners can't take customer calls, and ask a stranger to listen for them. Lots of deaf people in India read English, but everyone around them speaks Hindi, Bengali or Hinglish. Flow Read shows what they say as English text.",
+     "roman": "Ghar pe sab sign language nahi jaante, toh hum paper pe ya WhatsApp pe likh ke baat karte hain, jo slow hai. Kaam ke WhatsApp group mein Bengali, Hindi, Hinglish ke messages aur voice notes aate hain, toh woh roz Google Translate mein copy-paste karta hai. Bahut se deaf delivery partners customer ka call nahi le paate, aur kisi anjaan se sunne ko bolte hain. India mein bahut se deaf log English padh lete hain, par aas-paas sab Hindi, Bengali ya Hinglish bolte hain. Flow Read woh baatein English text mein dikhata hai."
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "kind": "demo",
+   "slot": "live",
+   "label": "Around me",
+   "sub": "Family at the table",
+   "tailPad": 2.5,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n06-live-a",
+     "text": "अब घर पे। Mummy cousin की शादी की बात कर रही हैं। उसने phone table पे रखा और Start दबाया।",
+     "en": "Now at home. Mum is talking about a cousin's wedding. He puts the phone on the table and taps Start.",
+     "roman": "Ab ghar pe. Mummy cousin ki shaadi ki baat kar rahi hain. Usne phone table pe rakha aur Start dabaya."
+    },
+    {
+     "kind": "pause",
+     "s": 0.6
+    },
+    {
+     "kind": "sample",
+     "id": "live-family-1",
+     "who": "Mum, in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 0.8
+    },
+    {
+     "kind": "sample",
+     "id": "live-family-3",
+     "who": "Mum, in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 0.8
+    },
+    {
+     "kind": "sample",
+     "id": "live-family-4",
+     "who": "Mashi, in Bengali"
+    },
+    {
+     "kind": "pause",
+     "s": 1.0
+    },
+    {
+     "kind": "narration",
+     "id": "n07-live-b",
+     "text": "हर कुछ seconds की बात बड़े English caption में आ जाती है, और नीचे grey में original line।",
+     "en": "Every few seconds, what they said comes up as a big English caption, with the original line in grey below.",
+     "roman": "Har kuch seconds ki baat bade English caption mein aa jaati hai, aur neeche grey mein original line."
     }
    ]
   },
@@ -33,7 +88,7 @@
    "id": "read",
    "kind": "demo",
    "slot": "read",
-   "label": "Read",
+   "label": "Messages",
    "sub": "Work group, voice notes",
    "tailPad": 2.0,
    "items": [
@@ -87,65 +142,10 @@
    ]
   },
   {
-   "id": "live",
-   "kind": "demo",
-   "slot": "live",
-   "label": "Live captions",
-   "sub": "Family at the table",
-   "tailPad": 2.5,
-   "items": [
-    {
-     "kind": "narration",
-     "id": "n06-live-a",
-     "text": "अब घर पे। Mummy cousin की शादी की बात कर रही हैं। उसने phone table पे रखा और Start दबाया।",
-     "en": "Now at home. Mum is talking about a cousin's wedding. He puts the phone on the table and taps Start.",
-     "roman": "Ab ghar pe. Mummy cousin ki shaadi ki baat kar rahi hain. Usne phone table pe rakha aur Start dabaya."
-    },
-    {
-     "kind": "pause",
-     "s": 0.6
-    },
-    {
-     "kind": "sample",
-     "id": "live-family-1",
-     "who": "Mum, in Hindi"
-    },
-    {
-     "kind": "pause",
-     "s": 0.8
-    },
-    {
-     "kind": "sample",
-     "id": "live-family-3",
-     "who": "Mum, in Hindi"
-    },
-    {
-     "kind": "pause",
-     "s": 0.8
-    },
-    {
-     "kind": "sample",
-     "id": "live-family-4",
-     "who": "Mashi, in Bengali"
-    },
-    {
-     "kind": "pause",
-     "s": 1.0
-    },
-    {
-     "kind": "narration",
-     "id": "n07-live-b",
-     "text": "हर कुछ seconds की बात बड़े English caption में आ जाती है, और नीचे grey में original line।",
-     "en": "Every few seconds, what they said comes up as a big English caption, with the original line in grey below.",
-     "roman": "Har kuch seconds ki baat bade English caption mein aa jaati hai, aur neeche grey mein original line."
-    }
-   ]
-  },
-  {
    "id": "call",
    "kind": "demo",
    "slot": "call",
-   "label": "Call captions",
+   "label": "Calls",
    "sub": "Delivery partner on a call",
    "tailPad": 4.0,
    "items": [
@@ -220,20 +220,6 @@
    ]
   },
   {
-   "id": "next",
-   "kind": "next",
-   "tailPad": 0.8,
-   "items": [
-    {
-     "kind": "narration",
-     "id": "n11-next",
-     "text": "आगे का plan है WhatsApp के ऊपर Android bubble, और असली phone calls पे captions।",
-     "en": "Next, I want an Android bubble on top of WhatsApp, and captions on real phone calls.",
-     "roman": "Aage ka plan hai WhatsApp ke upar Android bubble, aur asli phone calls pe captions."
-    }
-   ]
-  },
-  {
    "id": "close",
    "kind": "close",
    "tailPad": 2.0,
@@ -241,9 +227,9 @@
     {
      "kind": "narration",
      "id": "n12-close",
-     "text": "ये है Flow Read। Code GitHub पे है।",
-     "en": "That's Flow Read. The code is on GitHub.",
-     "roman": "Yeh hai Flow Read. Code GitHub pe hai."
+     "text": "Flow Read के साथ वो खुद बात follow कर सकता है, किसी के समझाने का wait किए बिना। Code GitHub पे है।",
+     "en": "With Flow Read he can follow the conversation himself, without waiting for someone to explain. The code is on GitHub.",
+     "roman": "Flow Read ke saath woh khud baat follow kar sakta hai, kisi ke samjhaane ka wait kiye bina. Code GitHub pe hai."
     }
    ]
   }

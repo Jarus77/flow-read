@@ -1,16 +1,16 @@
 {
-  "n01-hook": 14.071,
-  "n02-problem": 19.876,
-  "n03-read-a": 13.05,
-  "n04-read-b": 3.808,
-  "sunil-voice-note": 8.034,
-  "n05-read-c": 3.297,
-  "ranjit-voice-note": 6.56,
+  "n01-hook": 12.167,
+  "n02-problem": 33.994,
   "n06-live-a": 6.409,
   "live-family-1": 6.316,
   "live-family-3": 4.876,
   "live-family-4": 3.92,
   "n07-live-b": 5.944,
+  "n03-read-a": 13.05,
+  "n04-read-b": 3.808,
+  "sunil-voice-note": 8.034,
+  "n05-read-c": 3.297,
+  "ranjit-voice-note": 6.56,
   "n08-call-a": 9.288,
   "call-customer-1": 3.297,
   "call-customer-2": 6.502,
@@ -18,6 +18,5 @@
   "call-reply-1": 1.161,
   "call-customer-3": 3.111,
   "n10-why": 6.966,
-  "n11-next": 4.83,
-  "n12-close": 2.415
+  "n12-close": 6.13
 }

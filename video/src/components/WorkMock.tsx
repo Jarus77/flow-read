@@ -1,9 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Phone, SCREEN_W} from '../components/Phone';
-import {enter, lerp} from '../components/anim';
+import {Phone, SCREEN_W} from './Phone';
+import {enter, lerp} from './anim';
 import {font, theme} from '../theme';
-import type {TimedScene} from '../timeline';
 
 const MSGS = [
   {who: 'Ranjit da', text: 'আজ সাড়ে দশটায় সবাই সল্টলেক সেক্টর ফাইভের সাইটে চলে আসবে।',
@@ -55,7 +54,8 @@ const TranslatePanel: React.FC<{msg: (typeof MSGS)[number]; typed: number; out: 
   </div>
 );
 
-export const HookScene: React.FC<{scene: TimedScene}> = () => {
+// The copy, Translate, paste, go back loop from his work WhatsApp group.
+export const WorkMock: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const cycleF = CYCLE_S * fps;
