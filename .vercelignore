@@ -1,0 +1,7 @@
+video/
+deck/
+samples/
+recordings/
+docs/
+tests/
+.env
