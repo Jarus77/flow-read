@@ -1,0 +1,10 @@
+services:
+  flow-read:
+    build: .
+    image: flow-read:latest
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env
+        required: false # app boots without keys and shows "Key not set"
+    restart: unless-stopped

@@ -1,0 +1,227 @@
+{
+ "github": "github.com/Jarus77/flow-read",
+ "scenes": [
+  {
+   "id": "hook",
+   "kind": "hook",
+   "tailPad": 0.6,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n01-hook",
+     "text": "My brother can't hear or speak. His employers' WhatsApp group writes in Bengali, Hindi and Hinglish. Every day, he copies each message into Google Translate, one at a time, to find out what he has to do."
+    }
+   ]
+  },
+  {
+   "id": "problem",
+   "kind": "problem",
+   "tailPad": 0.5,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n02-problem",
+     "text": "Around deaf people in India, a lot of life happens in voice, in Bengali, Hindi, or a mix of both. Wispr Flow helps the person speaking to type. I wanted something for the person who has to read. So I built Flow Read."
+    }
+   ]
+  },
+  {
+   "id": "read",
+   "kind": "demo",
+   "slot": "read",
+   "label": "Read",
+   "sub": "Work group, voice notes",
+   "tailPad": 1.6,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n03-read-a",
+     "text": "This is his work group. Ranjit da writes in Bengali, Pooja in Hinglish. He taps the Flow bubble, then taps a message, and the full English appears under it. Times, floors and numbers stay as they were."
+    },
+    {
+     "kind": "pause",
+     "s": 0.6
+    },
+    {
+     "kind": "narration",
+     "id": "n04-read-b",
+     "text": "Voice notes work the same way. Sunil sent this one in Hindi."
+    },
+    {
+     "kind": "pause",
+     "s": 0.4
+    },
+    {
+     "kind": "sample",
+     "id": "sunil-voice-note",
+     "who": "Sunil, voice note in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 2.0
+    },
+    {
+     "kind": "narration",
+     "id": "n05-read-c",
+     "text": "And this one is from Ranjit da, in Bengali."
+    },
+    {
+     "kind": "pause",
+     "s": 0.4
+    },
+    {
+     "kind": "sample",
+     "id": "ranjit-voice-note",
+     "who": "Ranjit da, voice note in Bengali"
+    }
+   ]
+  },
+  {
+   "id": "live",
+   "kind": "demo",
+   "slot": "live",
+   "label": "Live captions",
+   "sub": "Family at the table",
+   "tailPad": 0.8,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n06-live-a",
+     "text": "At home, not everyone knows sign language. Mum is talking about a cousin's wedding. He puts the phone on the table and taps Start."
+    },
+    {
+     "kind": "pause",
+     "s": 0.6
+    },
+    {
+     "kind": "sample",
+     "id": "live-family-1",
+     "who": "Mum, in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 0.8
+    },
+    {
+     "kind": "sample",
+     "id": "live-family-3",
+     "who": "Mum, in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 0.8
+    },
+    {
+     "kind": "sample",
+     "id": "live-family-4",
+     "who": "Mashi, in Bengali"
+    },
+    {
+     "kind": "pause",
+     "s": 1.0
+    },
+    {
+     "kind": "narration",
+     "id": "n07-live-b",
+     "text": "Each few seconds of speech becomes a large English caption, with the original line in grey underneath."
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "kind": "demo",
+   "slot": "call",
+   "label": "Call captions",
+   "sub": "Delivery partner on a call",
+   "tailPad": 4.0,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n08-call-a",
+     "text": "Many Zomato and Blinkit delivery partners are deaf, and customers call them with directions. With the phone on speaker, Flow Read captions the call."
+    },
+    {
+     "kind": "pause",
+     "s": 0.5
+    },
+    {
+     "kind": "sample",
+     "id": "call-customer-1",
+     "who": "Customer, in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 0.7
+    },
+    {
+     "kind": "sample",
+     "id": "call-customer-2",
+     "who": "Customer, in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 1.2
+    },
+    {
+     "kind": "narration",
+     "id": "n09-call-b",
+     "text": "He taps a reply, and the app says it out loud in Hindi."
+    },
+    {
+     "kind": "pause",
+     "s": 0.5
+    },
+    {
+     "kind": "sample",
+     "id": "call-reply-1",
+     "who": "App, speaking the reply in Hindi"
+    },
+    {
+     "kind": "pause",
+     "s": 1.0
+    },
+    {
+     "kind": "sample",
+     "id": "call-customer-3",
+     "who": "Customer, in Hindi"
+    }
+   ]
+  },
+  {
+   "id": "why",
+   "kind": "why",
+   "tailPad": 0.6,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n10-why",
+     "text": "Why voice? My mum and uncles are from Bihar, and typing is hard for them. But everyone can speak. So voice goes in, and he reads clear English."
+    }
+   ]
+  },
+  {
+   "id": "next",
+   "kind": "next",
+   "tailPad": 0.6,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n11-next",
+     "text": "Flow Read is for deaf and hard of hearing people in India who read English, and for delivery partners who can't take a customer's call. Next, I want an Android bubble that sits on top of WhatsApp, captions for real phone calls, and models that run on the phone."
+    }
+   ]
+  },
+  {
+   "id": "close",
+   "kind": "close",
+   "tailPad": 2.0,
+   "items": [
+    {
+     "kind": "narration",
+     "id": "n12-close",
+     "text": "This is Flow Read. The code is on GitHub."
+    }
+   ]
+  }
+ ]
+}

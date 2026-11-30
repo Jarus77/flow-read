@@ -1,0 +1,170 @@
+{
+  "note": "Demo clips generated with ElevenLabs TTS. WAVs are 16 kHz mono for Chrome --use-file-for-fake-audio-capture.",
+  "clips": [
+    {
+      "id": "sunil-voice-note",
+      "mp3": "public/samples/sunil-voice-note.mp3",
+      "wav": "samples/sunil-voice-note.wav",
+      "language": "hi",
+      "speaker": "Sunil (chat voice note)",
+      "model": "eleven_multilingual_v2",
+      "original": "भैया, सीमेंट के बीस बोरे आज दोपहर दो बजे तक आ जाएंगे। गेट नंबर दो पर उतरवाना, एक नंबर वाला गेट बंद है।",
+      "english": "Bhaiya, twenty bags of cement will arrive by 2 pm today. Get them unloaded at gate number 2; gate number 1 is closed.",
+      "duration_s": 8.03,
+      "transcription_check": "[scribe hin] भैया, cement के 20 बोरे आज दोपहर 02:00 बजे तक आ जाएंगे। Gate number दो पर उतरवाना। एक number वाला gate बंद है।"
+    },
+    {
+      "id": "ranjit-voice-note",
+      "mp3": "public/samples/ranjit-voice-note.mp3",
+      "wav": "samples/ranjit-voice-note.wav",
+      "language": "bn",
+      "speaker": "Ranjit da (chat voice note)",
+      "model": "eleven_v3",
+      "original": "শোনো, কাল সকাল আটটায় প্লাম্বার আসবে। তুমি চাবিটা নিয়ে সাড়ে সাতটার মধ্যে চলে এসো, আমার আসতে একটু দেরি হবে।",
+      "english": "Listen, the plumber is coming tomorrow at 8 in the morning. Bring the key and come by 7:30; I'll be a little late.",
+      "duration_s": 6.56,
+      "transcription_check": "[scribe ben] শোনো, কাল সকাল আটটায় plumber আসবে। তুমি চাবিটা নিয়ে সাড়ে সাতটার মধ্যে চলে এসো। আমার আসতে একটু দেরি হবে।"
+    },
+    {
+      "id": "live-family-1",
+      "mp3": "public/samples/live-family-1.mp3",
+      "wav": "samples/live-family-1.wav",
+      "language": "hi",
+      "speaker": "Mum",
+      "model": "eleven_multilingual_v2",
+      "original": "बेटा, इतवार को पिंकी दीदी की शादी है। हम सब सुबह सात बजे निकलेंगे।",
+      "english": "Son, Pinki didi's wedding is on Sunday. We will all leave at seven in the morning.",
+      "duration_s": 6.32,
+      "transcription_check": "[scribe hin] बेटा, इतवार को पिंकी दीदी की शादी है। हम सब सुबह 07:00 बजे निकलेंगे।"
+    },
+    {
+      "id": "live-family-2",
+      "mp3": "public/samples/live-family-2.mp3",
+      "wav": "samples/live-family-2.wav",
+      "language": "hi",
+      "speaker": "Mum",
+      "model": "eleven_multilingual_v2",
+      "original": "तू ऊ नीला कुर्ता पहन लेना, जो मामा जी दिवाली पर दिए थे।",
+      "english": "Wear that blue kurta, the one Mama ji gave you at Diwali.",
+      "duration_s": 4.55,
+      "transcription_check": "[scribe hin] तू वो नीला कुर्ता पहन लेना, जो मामाजी दिवाली पर दिए थे।"
+    },
+    {
+      "id": "live-family-3",
+      "mp3": "public/samples/live-family-3.mp3",
+      "wav": "samples/live-family-3.wav",
+      "language": "hi",
+      "speaker": "Mum",
+      "model": "eleven_multilingual_v2",
+      "original": "नानी की तबीयत ठीक नहीं है, उनसे धीरे-धीरे और प्यार से मिलना।",
+      "english": "Nani is not well, so meet her gently and with love.",
+      "duration_s": 4.88,
+      "transcription_check": "[scribe hin] नानी की तबीयत ठीक नहीं है। उनसे धीरे-धीरे और प्यार से मिलना।"
+    },
+    {
+      "id": "live-family-4",
+      "mp3": "public/samples/live-family-4.mp3",
+      "wav": "samples/live-family-4.wav",
+      "language": "bn",
+      "speaker": "Mashi (aunt)",
+      "model": "eleven_v3",
+      "original": "খাওয়ার পরে আমরা সবাই একসাথে ছবি তুলব, তুমি আগে চলে যেও না।",
+      "english": "After the meal we'll all take a photo together, so don't leave early.",
+      "duration_s": 3.92,
+      "transcription_check": "[scribe ben] খাওয়ার পরে আমরা সবাই একসাথে ছবি তুলব। তুমি আগে চলে যেও না।"
+    },
+    {
+      "id": "call-customer-1",
+      "mp3": "public/samples/call-customer-1.mp3",
+      "wav": "samples/call-customer-1.wav",
+      "language": "hi",
+      "speaker": "Customer",
+      "model": "eleven_multilingual_v2",
+      "original": "हेलो भैया, हाँ मैंने ही ऑर्डर किया है। थर्ड फ्लोर, बी विंग।",
+      "english": "Hello bhaiya, yes, I placed the order. Third floor, B wing.",
+      "duration_s": 3.3,
+      "transcription_check": "[scribe hin] Hello भैया, हाँ, मैंने ही order किया है। Third floor, B wing."
+    },
+    {
+      "id": "call-customer-2",
+      "mp3": "public/samples/call-customer-2.mp3",
+      "wav": "samples/call-customer-2.wav",
+      "language": "hi",
+      "speaker": "Customer",
+      "model": "eleven_multilingual_v2",
+      "original": "गेट से अंदर आके लेफ्ट साइड मुड़ जाना, मंदिर के बाद वाली बिल्डिंग है। लिफ्ट खराब है, सीढ़ी से आना पड़ेगा।",
+      "english": "Come in through the gate and turn left; it is the building after the temple. The lift is broken, you will have to take the stairs.",
+      "duration_s": 6.5,
+      "transcription_check": "[scribe hin] अ, gate से अंदर आकर left side मुड़ जाना। मंदिर के बाद वाली building है। Lift खराब है, सीढ़ी से आना पड़ेगा।"
+    },
+    {
+      "id": "call-customer-3",
+      "mp3": "public/samples/call-customer-3.mp3",
+      "wav": "samples/call-customer-3.wav",
+      "language": "hi",
+      "speaker": "Customer (after rider replies)",
+      "model": "eleven_multilingual_v2",
+      "original": "अच्छा, गार्ड को बोलो फ्लैट तीन सौ दो, वो अंदर आने देगा।",
+      "english": "Okay, tell the guard flat 302, he will let you in.",
+      "duration_s": 3.11,
+      "transcription_check": "[scribe hin] अच्छा, guard को बोलो flat 302, वह अंदर आने देगा।"
+    }
+  ],
+  "concatenated": [
+    {
+      "id": "live-family-full",
+      "wav": "samples/live-family-full.wav",
+      "mp3": "public/samples/live-family-full.mp3",
+      "duration_s": 24.66,
+      "leading_silence_s": 1,
+      "gap_s": 1,
+      "segments": [
+        {
+          "id": "live-family-1",
+          "start_s": 1,
+          "end_s": 7.32
+        },
+        {
+          "id": "live-family-2",
+          "start_s": 8.32,
+          "end_s": 12.87
+        },
+        {
+          "id": "live-family-3",
+          "start_s": 13.87,
+          "end_s": 18.75
+        },
+        {
+          "id": "live-family-4",
+          "start_s": 19.75,
+          "end_s": 23.67
+        }
+      ]
+    },
+    {
+      "id": "call-customer-full",
+      "wav": "samples/call-customer-full.wav",
+      "mp3": "public/samples/call-customer-full.mp3",
+      "duration_s": 16.91,
+      "leading_silence_s": 1,
+      "gap_s": 1,
+      "segments": [
+        {
+          "id": "call-customer-1",
+          "start_s": 1,
+          "end_s": 4.3
+        },
+        {
+          "id": "call-customer-2",
+          "start_s": 5.3,
+          "end_s": 11.8
+        },
+        {
+          "id": "call-customer-3",
+          "start_s": 12.8,
+          "end_s": 15.91
+        }
+      ]
+    }
+  ]
+}

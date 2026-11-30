@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f8b7d">
+  <meta name="description" content="Flow Read turns Bengali, Hindi and Hinglish speech into clean English text for deaf and hard-of-hearing readers.">
+  <title>Flow Read</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="views.css">
+</head>
+<body>
+  <div class="phone" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" data-icon="wave" aria-hidden="true"></span>
+        <span class="brand-name">Flow Read</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="status-pill" id="status-pill" data-testid="status-pill" type="button" data-state="loading">
+          <span class="dot" aria-hidden="true"></span><span class="status-text">Checking…</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" data-testid="theme-toggle" type="button" aria-label="Switch light or dark theme">
+          <span data-icon="moon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" data-testid="key-banner" role="alert" hidden>
+      <span data-icon="alert" aria-hidden="true"></span>
+      <p id="banner-text"></p>
+      <button class="icon-btn small" id="banner-close" type="button" aria-label="Dismiss"><span data-icon="close" aria-hidden="true"></span></button>
+    </div>
+
+    <main class="views">
+      <section class="view view-read" id="view-read" data-testid="view-read" aria-label="Read messages"></section>
+      <section class="view view-live" id="view-live" data-testid="view-live" aria-label="Live captions" hidden></section>
+      <section class="view view-call" id="view-call" data-testid="view-call" aria-label="Call captions" hidden></section>
+    </main>
+
+    <nav class="tabbar" role="tablist" aria-label="Modes">
+      <button class="tab" role="tab" id="tab-read" data-testid="tab-read" data-view="read" aria-selected="true" type="button">
+        <span data-icon="chat" aria-hidden="true"></span><span>Read</span>
+      </button>
+      <button class="tab" role="tab" id="tab-live" data-testid="tab-live" data-view="live" aria-selected="false" type="button">
+        <span data-icon="captions" aria-hidden="true"></span><span>Live</span>
+      </button>
+      <button class="tab" role="tab" id="tab-call" data-testid="tab-call" data-view="call" aria-selected="false" type="button">
+        <span data-icon="phone" aria-hidden="true"></span><span>Call</span>
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
