@@ -61,7 +61,7 @@ test("config boots with no env at all", () => {
   const config = loadConfig({});
   assert.equal(config.port, 3000);
   assert.equal(config.openai.apiKey, "");
-  assert.equal(config.gemini.model, "gemini-flash-latest");
+  assert.equal(config.gemini.model, "gemini-flash-lite-latest");
   assert.equal(config.anthropic.model, "claude-haiku-4-5-20251001");
   assert.equal(loadConfig({ RATE_LIMIT_PER_MIN: "nope" }).rateLimitPerMin, 60);
 });

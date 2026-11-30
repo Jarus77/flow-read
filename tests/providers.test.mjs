@@ -40,16 +40,18 @@ test("translation falls back OpenAI -> Gemini and benches the billing-dead provi
   assert.equal(geminiBody.generationConfig.responseMimeType, "application/json");
 });
 
-test("gemini retries without thinkingConfig, then with the fallback model", async () => {
+test("gemini retries without thinkingConfig, then skips overloaded models", async () => {
   const seen = [];
   const { impl } = mockFetch([["googleapis", (url, init) => {
     const body = JSON.parse(init.body);
-    seen.push(`${url.includes("gemini-flash-latest") ? "latest" : "2.5"}:${Boolean(body.generationConfig.thinkingConfig)}`);
-    return seen.length < 3 ? jsonResponse({ error: { code: 400, status: "INVALID_ARGUMENT" } }, 400) : geminiText({ english: "ok", detected_language: "hi" });
+    seen.push(`${url.match(/models\/([^:]+):/)[1]}:${Boolean(body.generationConfig.thinkingConfig)}`);
+    if (seen.length < 3) return jsonResponse({ error: { code: 400, status: "INVALID_ARGUMENT" } }, 400);
+    if (seen.length === 3) return jsonResponse({ error: { code: 503, status: "UNAVAILABLE" } }, 503);
+    return geminiText({ english: "ok", detected_language: "hi" });
   }]]);
   const service = createService(loadConfig({ GEMINI_API_KEY: "g" }), { fetchImpl: impl, ...quiet });
   await service.translate({ text: "theek hai" });
-  assert.deepEqual(seen, ["latest:true", "latest:false", "2.5:true"]);
+  assert.deepEqual(seen, ["gemini-flash-lite-latest:true", "gemini-flash-lite-latest:false", "gemini-3-flash-preview:true", "gemini-flash-latest:true"]);
 });
 
 test("anthropic is used when it is the only translation key", async () => {

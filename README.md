@@ -44,7 +44,7 @@ npm test                  # node --test unit tests
 | `OPENAI_API_KEY` | (none) | Translation (1st choice), plus fallback STT and TTS |
 | `OPENAI_MODEL` | `gpt-4.1-mini` | Chat model used for translation |
 | `GEMINI_API_KEY` | (none) | Translation (2nd choice), plus fallback STT using inline audio |
-| `GEMINI_MODEL` | `gemini-flash-latest` | Retries `gemini-2.5-flash` if the alias is rejected; thinking is turned off |
+| `GEMINI_MODEL` | `gemini-flash-lite-latest` | Falls back to `gemini-3-flash-preview`, then `gemini-flash-latest`, on errors or overload; thinking is turned off |
 | `ANTHROPIC_API_KEY` | (none) | Translation (3rd choice) |
 | `ANTHROPIC_MODEL` | `claude-haiku-4-5-20251001` | Claude model used for translation |
 | `PORT` | `3000` | HTTP port |

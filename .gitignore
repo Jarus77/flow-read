@@ -6,3 +6,4 @@ node_modules/
 video/out/
 video/node_modules/
 recordings/
+.vercel
