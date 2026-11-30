@@ -7,8 +7,8 @@ Flow Read is the reading side of voice dictation, inspired by Wispr Flow. It is 
 The founder's brother is speech- and hearing-impaired. His employers' WhatsApp group writes in Bengali, Hindi and Hinglish, and every day he copies each message into Google Translate. At home not everyone knows sign language, so at family events he often has no one to explain what is being said.
 
 - Demo video: <!-- VIDEO_LINK -->
-- Live app: <!-- LIVE_LINK -->
-- Deck: <!-- DECK_LINK -->
+- Live app: https://flow-read-kappa.vercel.app
+- Deck: [deck/Flow-Read-Deck.pdf](deck/Flow-Read-Deck.pdf)
 
 ## The three modes
 
