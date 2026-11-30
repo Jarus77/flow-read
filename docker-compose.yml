@@ -4,7 +4,19 @@ services:
     image: flow-read:latest
     ports:
       - "3000:3000"
-    env_file:
-      - path: .env
-        required: false # app boots without keys and shows "Key not set"
+    # Values come from a .env file next to this one if it exists; otherwise they are empty
+    # and the app still boots, showing "Key not set" for features that need a key.
+    environment:
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID_HI: ${ELEVENLABS_VOICE_ID_HI:-}
+      ELEVENLABS_VOICE_ID_BN: ${ELEVENLABS_VOICE_ID_BN:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      RATE_LIMIT_PER_MIN: ${RATE_LIMIT_PER_MIN:-}
+      DAILY_REQUEST_CAP: ${DAILY_REQUEST_CAP:-}
+      MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-}
     restart: unless-stopped
