@@ -35,6 +35,8 @@ export function createCapture({ onCaption, onError, onLevel = () => {}, onBusy =
   }
 
   // Demo helper: play sample clips out loud and caption each one, in order.
+  let currentSample = null;
+
   async function playSamples(urls, { onStart = () => {} } = {}) {
     const run = ++sampleRun;
     for (const url of urls) {
@@ -49,7 +51,8 @@ export function createCapture({ onCaption, onError, onLevel = () => {}, onBusy =
       }
       onStart(url);
       const audio = new Audio(URL.createObjectURL(blob));
-      const ended = new Promise((resolve) => { audio.onended = resolve; audio.onerror = resolve; });
+      currentSample = audio;
+      const ended = new Promise((resolve) => { audio.onended = resolve; audio.onerror = resolve; audio.onpause = resolve; });
       audio.play().catch(() => {});
       const captioned = (async () => {
         onBusy(true);
@@ -68,6 +71,8 @@ export function createCapture({ onCaption, onError, onLevel = () => {}, onBusy =
 
   function stopSamples() {
     sampleRun += 1;
+    currentSample?.pause();
+    currentSample = null;
   }
 
   return { startMic, stopMic, playSamples, stopSamples, get listening() { return Boolean(recorder); } };

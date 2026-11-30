@@ -17,7 +17,6 @@
   <div class="phone" id="app">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" data-icon="wave" aria-hidden="true"></span>
         <span class="brand-name">Flow Read</span>
       </div>
       <div class="topbar-actions">
@@ -37,20 +36,20 @@
     </div>
 
     <main class="views">
-      <section class="view view-read" id="view-read" data-testid="view-read" aria-label="Read messages"></section>
-      <section class="view view-live" id="view-live" data-testid="view-live" aria-label="Live captions" hidden></section>
-      <section class="view view-call" id="view-call" data-testid="view-call" aria-label="Call captions" hidden></section>
+      <section class="view view-read" id="view-read" data-testid="view-read" aria-label="Messages and voice notes"></section>
+      <section class="view view-live" id="view-live" data-testid="view-live" aria-label="People talking around you" hidden></section>
+      <section class="view view-call" id="view-call" data-testid="view-call" aria-label="Phone calls" hidden></section>
     </main>
 
     <nav class="tabbar" role="tablist" aria-label="Modes">
       <button class="tab" role="tab" id="tab-read" data-testid="tab-read" data-view="read" aria-selected="true" type="button">
-        <span data-icon="chat" aria-hidden="true"></span><span>Read</span>
+        <span data-icon="chat" aria-hidden="true"></span><span>Messages</span>
       </button>
       <button class="tab" role="tab" id="tab-live" data-testid="tab-live" data-view="live" aria-selected="false" type="button">
-        <span data-icon="captions" aria-hidden="true"></span><span>Live</span>
+        <span data-icon="users" aria-hidden="true"></span><span>Around me</span>
       </button>
       <button class="tab" role="tab" id="tab-call" data-testid="tab-call" data-view="call" aria-selected="false" type="button">
-        <span data-icon="phone" aria-hidden="true"></span><span>Call</span>
+        <span data-icon="phone" aria-hidden="true"></span><span>Calls</span>
       </button>
     </nav>
 

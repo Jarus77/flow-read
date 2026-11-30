@@ -26,7 +26,7 @@ export function initSheet(root, ctx) {
         <div class="pane" data-pane-body="paste">
           <label class="field-label" for="paste-input">Bengali, Hindi or Hinglish text</label>
           <textarea id="paste-input" data-testid="paste-input" rows="4" maxlength="4000" placeholder="e.g. bhaiya kal 10 baje site pe aa jana"></textarea>
-          <button class="primary-btn" type="button" id="paste-submit" data-testid="paste-submit">${icon("wave")}<span>Read in English</span></button>
+          <button class="primary-btn" type="button" id="paste-submit" data-testid="paste-submit"><span>Read in English</span></button>
         </div>
         <div class="pane" data-pane-body="upload" hidden>
           <label class="drop" for="upload-input">
@@ -58,7 +58,7 @@ export function initSheet(root, ctx) {
   }
 
   const showError = (error) => show(`<p class="flow-err">${icon("alert")} ${escapeHtml(error.message)}</p>`, "error");
-  const loading = (label) => show(`<span class="flow-label">${icon("wave")} ${escapeHtml(label)}</span><span class="shimmer"></span>`, "loading");
+  const loading = (label) => show(`<span class="flow-label">${escapeHtml(label)}</span><span class="shimmer"></span>`, "loading");
 
   submit.addEventListener("click", async () => {
     const text = pasteInput.value.trim();
@@ -67,7 +67,7 @@ export function initSheet(root, ctx) {
     loading("Reading…");
     try {
       const data = await apiPost("/api/translate", { text });
-      show(`<span class="flow-label">${icon("wave")} English · from ${escapeHtml(langName(data.detected_language))}</span>
+      show(`<span class="flow-label">English · from ${escapeHtml(langName(data.detected_language))}</span>
         <p class="flow-en">${escapeHtml(data.english)}</p>`, "done");
     } catch (error) {
       showError(error);
@@ -85,7 +85,7 @@ export function initSheet(root, ctx) {
     try {
       const data = await transcribeBlob(file, mimeForFile(file));
       if (!data.original) return showError(new Error("No speech found in that file."));
-      show(`<span class="flow-label">${icon("wave")} English · from ${escapeHtml(langName(data.language))}</span>
+      show(`<span class="flow-label">English · from ${escapeHtml(langName(data.language))}</span>
         <p class="flow-en">${escapeHtml(data.english || data.warning || "Translation unavailable.")}</p>
         <p class="flow-orig">${escapeHtml(data.original)}</p>`, "done");
     } catch (error) {

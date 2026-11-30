@@ -2,6 +2,8 @@
 import { apiPost, escapeHtml, langName, playBase64Audio } from "./api.js";
 import { icon } from "./icons.js";
 import { createCapture } from "./capture.js";
+import { createCallClock, formatClock } from "./clock.js";
+import { introHtml } from "./intro.js";
 
 const QUICK_REPLIES = [
   "I'm at the gate.",
@@ -15,7 +17,13 @@ const CHUNK_MS = 4000;
 
 export function initCall(root, ctx) {
   root.innerHTML = `
-    <div class="call-card">
+    ${introHtml({
+      id: "call",
+      who: "Customers · shops · family",
+      title: "Phone calls",
+      hint: "Put the call on speaker. The caller's words show up in English. Tap a reply and the phone says it in their language.",
+    })}
+    <div class="call-card" id="call-card" data-testid="call-card" data-state="idle">
       <span class="call-avatar">${icon("user")}</span>
       <div class="call-who">
         <strong>Customer</strong>
@@ -28,11 +36,13 @@ export function initCall(root, ctx) {
     </div>
     <div class="call-lang">
       <span>Customer speaks <strong id="call-lang" data-testid="call-lang">Hindi</strong></span>
-      <button class="tiny-btn" type="button" id="call-sample" data-testid="call-sample">${icon("play")}Demo voice</button>
+      <button class="tiny-btn" type="button" id="call-sample" data-testid="call-sample">${icon("play")}Sample voice</button>
     </div>
     <div class="thread" id="call-thread" data-testid="call-thread" aria-live="polite">
-      <div class="empty small" id="call-empty">
-        <p>Put the call on speaker and tap <strong>Listen</strong>. What the customer says appears here in English. Your replies are spoken in their language.</p>
+      <div class="empty small" id="call-empty" data-testid="call-empty">
+        <p><strong>No call yet.</strong> When a call comes in, put it on speaker and press <strong>Listen</strong>. The caller's words appear here in English.</p>
+        <button class="try-btn" type="button" id="call-try-sample" data-testid="call-try-sample">${icon("play")}<span>Try with a sample voice</span></button>
+        <p class="try-note">No mic needed. Uses a short recorded customer call.</p>
       </div>
     </div>
     <div class="chips" id="reply-chips" role="list">
@@ -63,11 +73,13 @@ export function initCall(root, ctx) {
   let busy = false;
   let speakingUntil = 0;
   let sampleIndex = 0;
-  let seconds = 0;
-  let timer = null;
+  const card = root.querySelector("#call-card");
+  const timerEl = root.querySelector("#call-timer");
+  const endBtn = root.querySelector("#call-end");
 
   const setStatus = () => {
-    const text = !listening ? "Not listening" : busy ? "Listening · writing captions…" : "Listening to customer…";
+    const idleText = clock.active ? "Paused" : clock.ended ? "Call ended" : "Not listening";
+    const text = !listening ? idleText : busy ? "Listening · writing captions…" : "Listening to customer…";
     status.dataset.state = !listening ? "idle" : busy ? "busy" : "listening";
     status.querySelector(".listening-text").textContent = text;
   };
@@ -82,7 +94,46 @@ export function initCall(root, ctx) {
     return node;
   }
 
+  const clock = createCallClock({
+    onTick: ({ active, ended, elapsedMs }) => {
+      card.dataset.state = active ? "active" : ended ? "ended" : "idle";
+      timerEl.textContent = !active && ended ? `Call ended · ${formatClock(elapsedMs)}` : formatClock(elapsedMs);
+      endBtn.disabled = !active;
+    },
+  });
+  endBtn.disabled = true;
+
+  // A call starts on Listen or a sample voice. Starting after an ended call clears the old one.
+  function beginCall() {
+    if (clock.active) return;
+    if (clock.ended) {
+      thread.replaceChildren();
+      root.querySelector("#call-lang").textContent = langName("hi");
+      customerLang = "hi";
+    }
+    clock.start();
+    setStatus();
+  }
+
+  function endCall() {
+    capture.stopMic();
+    capture.stopSamples();
+    setListening(false);
+    if (!clock.active) return;
+    const ms = clock.stop();
+    root.querySelector("#call-empty")?.remove();
+    const note = document.createElement("div");
+    note.className = "call-note";
+    note.setAttribute("data-testid", "call-ended-note");
+    note.setAttribute("role", "status");
+    note.innerHTML = `<strong>Call ended · ${formatClock(ms)}</strong><span>Press Listen or Sample voice to start a new call.</span>`;
+    thread.appendChild(note);
+    thread.scrollTo({ top: thread.scrollHeight, behavior: "smooth" });
+    setStatus();
+  }
+
   function addCustomer({ english, original, language, warning }) {
+    if (!clock.active) return; // late result from a call that already ended
     if (language === "hi" || language === "bn") {
       customerLang = language;
       root.querySelector("#call-lang").textContent = langName(language);
@@ -109,7 +160,7 @@ export function initCall(root, ctx) {
         const { audio, done } = playBase64Audio(data.audio_base64, data.mime);
         speakingUntil = Date.now() + 60_000;
         audio.onloadedmetadata = () => { speakingUntil = Date.now() + (audio.duration || 5) * 1000 + 500; };
-        done.catch(() => ctx.toast("Tap the reply to play it.")).finally(() => { speakingUntil = Date.now() + 300; });
+        done.catch(() => ctx.toast("Tap the reply to play it for the caller.")).finally(() => { speakingUntil = Date.now() + 300; });
       };
       line.addEventListener("click", replay);
       line.setAttribute("role", "button");
@@ -139,6 +190,7 @@ export function initCall(root, ctx) {
   }
 
   startBtn.addEventListener("click", async () => {
+    beginCall();
     setListening(true);
     try {
       await capture.startMic(CHUNK_MS);
@@ -148,13 +200,18 @@ export function initCall(root, ctx) {
     }
   });
   stopBtn.addEventListener("click", () => { capture.stopMic(); setListening(false); });
-  root.querySelector("#call-end").addEventListener("click", () => {
-    capture.stopMic();
-    capture.stopSamples();
-    setListening(false);
-    ctx.toast("Call ended.");
-  });
+  endBtn.addEventListener("click", endCall);
   root.querySelector("#call-sample").addEventListener("click", () => simulateCustomer());
+  root.querySelector("#call-try-sample").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.querySelector("span:last-child").textContent = "Sample running, English coming…";
+    simulateCustomer().finally(() => {
+      if (!button.isConnected) return;
+      button.disabled = false;
+      button.querySelector("span:last-child").textContent = "Try with a sample voice";
+    });
+  });
   root.querySelector("#reply-chips").addEventListener("click", (event) => {
     const chip = event.target.closest("[data-reply]");
     if (chip) sendReply(chip.dataset.reply);
@@ -168,17 +225,14 @@ export function initCall(root, ctx) {
   async function simulateCustomer() {
     const url = CALL_SAMPLES[sampleIndex % CALL_SAMPLES.length];
     sampleIndex += 1;
+    beginCall();
     await capture.playSamples([url]);
   }
 
-  const tick = () => {
-    seconds += 1;
-    root.querySelector("#call-timer").textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-  };
-
   return {
-    onShow() { if (!timer) timer = setInterval(tick, 1000); },
-    onHide() { clearInterval(timer); timer = null; if (listening) stopBtn.click(); },
+    onShow() { clock.setVisible(true); },
+    onHide() { clock.setVisible(false); if (listening) stopBtn.click(); },
+    endCall,
     simulateCustomer,
     sendReply,
   };

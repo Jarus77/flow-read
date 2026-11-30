@@ -4,6 +4,7 @@ import { apiGet, KEY_HINT } from "./api.js";
 import { initRead } from "./read.js";
 import { initLive } from "./live.js";
 import { initCall } from "./call.js";
+import { initWelcome } from "./welcome.js";
 
 const $ = (selector) => document.querySelector(selector);
 let toastTimer;
@@ -45,7 +46,7 @@ async function refreshHealth() {
       setPill("partial", "Partly set up", parts);
       showBanner(!health.translate
         ? "Translation key not set: add OPENAI_API_KEY, GEMINI_API_KEY or ANTHROPIC_API_KEY to .env."
-        : "Speech key not set: add ELEVENLABS_API_KEY to .env to hear voice notes and live speech.");
+        : "Speech key not set: add ELEVENLABS_API_KEY to .env to read voice notes and live speech.");
     } else {
       setPill("ok", "Ready", parts);
       showBanner("");
@@ -84,6 +85,7 @@ function initTabs(modes) {
   tabs.forEach((tab) => tab.addEventListener("click", () => select(tab.dataset.view)));
   const initial = location.hash.replace("#", "");
   select(["read", "live", "call"].includes(initial) ? initial : "read");
+  return select;
 }
 
 function main() {
@@ -95,7 +97,13 @@ function main() {
     call: initCall($("#view-call"), ctx),
   };
   hydrateIcons();
-  initTabs(modes);
+  const selectTab = initTabs(modes);
+  initWelcome($("#app"), {
+    onChoose: (view) => {
+      selectTab(view);
+      document.querySelector(`#tab-${view}`)?.focus();
+    },
+  });
   $("#banner-close").addEventListener("click", () => { $("#banner").hidden = true; });
   $("#status-pill").addEventListener("click", () => refreshHealth().then((h) => h && toast($("#status-pill").title, 4000)));
   refreshHealth();

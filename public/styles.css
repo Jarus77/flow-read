@@ -91,10 +91,6 @@ button { cursor: pointer; }
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark {
-  width: 34px; height: 34px; border-radius: 11px; padding: 6px;
-  background: var(--accent); color: var(--on-accent);
-}
 .brand-name { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 .status-pill {

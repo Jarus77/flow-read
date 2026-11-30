@@ -4,10 +4,14 @@
 // - logs every MediaRecorder chunk start (the app cuts a new 4 s chunk each time)
 // - logs translations, captions, call captions, reply translations and toasts as they appear
 // - hides the key banner and toasts so they never cover the recorded content
+// - marks the first-visit welcome card as seen (record.mjs also loads the app with ?demo=1)
 // - optionally stubs playback of the reply TTS (data: URL audio) so it "ends" at once: the recording
 //   can't capture app audio anyway, and real playback would extend the app's self-echo guard window
 
 export function pageInstrumentation({ stubReplyAudio }) {
+  // Belt and braces with ?demo=1 in record.mjs: mark the first-visit welcome card as already seen.
+  try { localStorage.setItem("flow-welcome-seen", "1"); } catch { /* opaque origin (about:blank) */ }
+
   const log = (type, data = {}) => {
     try { window.__recLog({ type, at: Date.now(), ...data }); } catch { /* binding not ready */ }
   };
@@ -95,7 +99,7 @@ export function pageInstrumentation({ stubReplyAudio }) {
 
   document.addEventListener("DOMContentLoaded", () => {
     const style = document.createElement("style");
-    style.textContent = "#banner, #toast { display: none !important; } * { caret-color: transparent; -webkit-tap-highlight-color: transparent !important; }";
+    style.textContent = "#banner, #toast, [data-testid=welcome] { display: none !important; } * { caret-color: transparent; -webkit-tap-highlight-color: transparent !important; }";
     document.head.appendChild(style);
     new MutationObserver(scan).observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
     scan();

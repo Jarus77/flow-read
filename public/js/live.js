@@ -2,28 +2,29 @@
 import { escapeHtml, langName } from "./api.js";
 import { icon } from "./icons.js";
 import { createCapture } from "./capture.js";
+import { introHtml } from "./intro.js";
 
 const SIZES = ["a1", "a2", "a3"];
 const LIVE_SAMPLES = ["samples/live-family-1.mp3", "samples/live-family-2.mp3", "samples/live-family-3.mp3", "samples/live-family-4.mp3"];
 
 export function initLive(root, ctx) {
   root.innerHTML = `
-    <div class="mode-head">
-      <div>
-        <h1>Live captions</h1>
-        <p class="sub">Phone on the table. They speak, you read.</p>
-      </div>
-      <div class="seg size-seg" role="group" aria-label="Caption size">
+    ${introHtml({
+      id: "live",
+      who: "Family · friends · work",
+      title: "People talking around you",
+      hint: "Put the phone on the table and press <strong>Start</strong>. Whatever people say shows up in English.",
+      aside: `<div class="seg size-seg" role="group" aria-label="Caption size">
         <button type="button" class="seg-btn" data-size="a1" data-testid="font-a1" aria-label="Normal text">A</button>
         <button type="button" class="seg-btn active" data-size="a2" data-testid="font-a2" aria-label="Large text">A+</button>
         <button type="button" class="seg-btn" data-size="a3" data-testid="font-a3" aria-label="Largest text">A++</button>
-      </div>
-    </div>
+      </div>`,
+    })}
     <div class="captions size-a2" id="captions" data-testid="captions" aria-live="polite">
-      <div class="empty" id="live-empty">
-        <span class="empty-icon">${icon("ear")}</span>
-        <p><strong>Tap Start and put the phone down.</strong><br>Hindi, Bengali and Hinglish speech appears here as English.</p>
-        <button class="link-btn" type="button" id="live-sample" data-testid="live-sample">Try a sample family conversation</button>
+      <div class="empty" id="live-empty" data-testid="live-empty">
+        <p><strong>Nothing to read yet.</strong><br>Press Start when people begin talking. Their words appear here in big English text.</p>
+        <button class="try-btn" type="button" id="live-sample" data-testid="live-sample">${icon("play")}<span>Try with a sample voice</span></button>
+        <p class="try-note">No mic needed. Uses a short recorded family conversation.</p>
       </div>
     </div>
     <div class="live-controls">
@@ -93,10 +94,17 @@ export function initLive(root, ctx) {
     capture.stopSamples();
     setRunning(false);
   });
-  root.querySelector("#live-sample").addEventListener("click", async () => {
+  root.querySelector("#live-sample").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    button.querySelector("span:last-child").textContent = "Sample running, English coming…";
     setRunning(true);
     await capture.playSamples(LIVE_SAMPLES);
     if (!capture.listening) setRunning(false);
+    if (button.isConnected) { // nothing came back: let them try again
+      button.disabled = false;
+      button.querySelector("span:last-child").textContent = "Try with a sample voice";
+    }
   });
   root.querySelectorAll("[data-size]").forEach((button) => button.addEventListener("click", () => {
     root.querySelectorAll("[data-size]").forEach((b) => b.classList.toggle("active", b === button));

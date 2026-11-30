@@ -160,7 +160,7 @@ async function recordSlot(name, base, { headed, serverLog }) {
   const videoStartWall = Date.now();
   const flushPendingApi = trackApi(page, api);
   page.on("pageerror", (err) => warnings.push(`pageerror: ${err.message}`));
-  await page.goto(`${base}/#${slot.hash}`);
+  await page.goto(`${base}/?demo=1#${slot.hash}`); // ?demo=1: no first-visit welcome card
   await page.getByTestId(slot.readyTestId).waitFor({ state: "visible", timeout: 15_000 });
   await page.waitForFunction(() => document.querySelector("#status-pill")?.dataset.state !== "loading", null, { timeout: 15_000 });
   await page.evaluate(() => document.fonts.ready);

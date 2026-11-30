@@ -2,6 +2,7 @@
 import { apiPost, escapeHtml, langName, transcribeBlob } from "./api.js";
 import { icon } from "./icons.js";
 import { initSheet } from "./sheet.js";
+import { introHtml } from "./intro.js";
 
 const FALLBACK_CHAT = Object.freeze({
   group: "Kolkata Site Team",
@@ -44,19 +45,24 @@ function messageHtml(msg) {
 }
 
 function renderShell(root) {
-  root.innerHTML = `
+  root.innerHTML = `${introHtml({
+    id: "read",
+    who: "Work groups · family chats",
+    title: "Messages and voice notes",
+    hint: "Tap the <strong>Flow</strong> button, then tap any Hindi, Bengali or Hinglish message to read it in English.",
+  })}
     <div class="chat-header">
       <span class="group-avatar">${icon("users")}</span>
       <div class="chat-title"><strong id="chat-group">Kolkata Site Team</strong><small id="chat-members"></small></div>
     </div>
-    <div class="flow-hint" id="flow-hint" data-testid="flow-hint" hidden>${icon("sparkle")}<span>Reading mode on · tap any message to read it in English</span></div>
+    <div class="flow-hint" id="flow-hint" data-testid="flow-hint" hidden><span>Flow is on. Tap any message to read it in English.</span></div>
     <div class="chat" id="chat" data-testid="chat"><div class="day-chip">Today</div></div>
     <div class="composer">
       <button class="pill-btn" type="button" id="open-paste" data-testid="open-paste">${icon("paste")}<span>Paste text</span></button>
       <button class="pill-btn" type="button" id="open-upload" data-testid="open-upload">${icon("upload")}<span>Voice note</span></button>
     </div>
-    <button class="flow-bubble" id="flow-bubble" data-testid="flow-bubble" type="button" aria-pressed="false" aria-label="Flow reading mode">
-      ${icon("wave")}<span class="bubble-label">Flow</span>
+    <button class="flow-bubble" id="flow-bubble" data-testid="flow-bubble" type="button" aria-pressed="false" aria-label="Flow: read messages in English">
+      <span class="bubble-label">Flow</span><span class="bubble-sub">Read in English</span>
     </button>`;
 }
 
@@ -94,6 +100,7 @@ export function initRead(root, ctx) {
     readingMode = on;
     bubble.setAttribute("aria-pressed", String(on));
     bubble.classList.toggle("on", on);
+    bubble.querySelector(".bubble-sub").textContent = on ? "On · tap a message" : "Read in English";
     hint.hidden = !on;
     root.classList.toggle("reading", on);
   }
@@ -106,7 +113,7 @@ export function initRead(root, ctx) {
 
   async function translateMessage(msg, outEl) {
     if (results.has(msg.id)) return;
-    showOut(outEl, `<span class="flow-label">${icon("wave")} Reading…</span><span class="shimmer"></span>`, "loading");
+    showOut(outEl, `<span class="flow-label">Reading…</span><span class="shimmer"></span>`, "loading");
     try {
       let english;
       let original = "";
@@ -119,7 +126,7 @@ export function initRead(root, ctx) {
         ({ english, original, language } = data);
         if (!english) {
           results.set(msg.id, original);
-          showOut(outEl, `<span class="flow-label">${icon("wave")} Heard · ${escapeHtml(langName(language))}</span>
+          showOut(outEl, `<span class="flow-label">Words in ${escapeHtml(langName(language))}</span>
             <p class="flow-en">${escapeHtml(original)}</p><p class="flow-err">${escapeHtml(data.warning || "Translation unavailable.")}</p>`, "done");
           return;
         }
@@ -131,7 +138,7 @@ export function initRead(root, ctx) {
         language = data.detected_language || msg.lang;
       }
       results.set(msg.id, english);
-      showOut(outEl, `<span class="flow-label">${icon("wave")} English · from ${escapeHtml(langName(language))}</span>
+      showOut(outEl, `<span class="flow-label">English · from ${escapeHtml(langName(language))}</span>
         <p class="flow-en">${escapeHtml(english)}</p>
         ${original ? `<p class="flow-orig">${escapeHtml(original)}</p>` : ""}`, "done");
       outEl.closest(".msg")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -173,6 +180,7 @@ export function initRead(root, ctx) {
       bubble.classList.remove("nudge");
       void bubble.offsetWidth;
       bubble.classList.add("nudge");
+      ctx.toast("First tap the Flow button, then tap the message.");
       return;
     }
     const msg = messages.get(article.dataset.id);
