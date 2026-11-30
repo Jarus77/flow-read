@@ -4,7 +4,7 @@ import samples from './samples.json';
 import {FPS} from './theme';
 
 export type PlanItem =
-  | {kind: 'narration'; id: string; text: string}
+  | {kind: 'narration'; id: string; text: string; en: string; roman?: string}
   | {kind: 'sample'; id: string; who: string}
   | {kind: 'pause'; s: number};
 

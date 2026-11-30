@@ -1,8 +1,13 @@
-// Chunked mic capture: a fresh MediaRecorder every ~4 s so each chunk is a standalone,
-// decodable file (timeslice chunks lack container headers). Also reports input level.
+// Chunked mic capture: a fresh MediaRecorder per chunk so each chunk is a standalone,
+// decodable file (timeslice chunks lack container headers). A chunk ends at a pause in speech
+// (so sentences aren't cut mid-word), or at MAX_CHUNK_MS. Also reports input level.
 
 const MIME_CANDIDATES = ["audio/webm;codecs=opus", "audio/webm", "audio/ogg;codecs=opus", "audio/mp4"];
 export const SILENCE_PEAK = 0.012;
+const SPEECH_RMS = 0.02; // above this (or 3x the room's noise floor) counts as speech
+const PAUSE_MS = 650; // this much quiet after speech ends a chunk
+const MIN_CHUNK_MS = 1200;
+const MAX_CHUNK_MS = 9000;
 
 export function pickMime() {
   if (typeof MediaRecorder === "undefined") return "";
@@ -32,6 +37,12 @@ export async function startChunkRecorder({ chunkMs = 4000, onChunk, onLevel = ()
   let recorder;
   let timer;
   let frame;
+  let chunkStart = 0;
+  let heardSpeech = false;
+  let lastSpeechAt = 0;
+  let noiseFloor = 0.005;
+
+  const cut = () => { if (recorder && recorder.state === "recording") recorder.stop(); };
 
   const meter = () => {
     analyser.getFloatTimeDomainData(samples);
@@ -40,14 +51,21 @@ export async function startChunkRecorder({ chunkMs = 4000, onChunk, onLevel = ()
     const rms = Math.sqrt(sum / samples.length);
     peak = Math.max(peak, rms);
     onLevel(rms);
+    const now = Date.now();
+    const isSpeech = rms > Math.max(SPEECH_RMS, noiseFloor * 3);
+    if (isSpeech) { heardSpeech = true; lastSpeechAt = now; } else noiseFloor = noiseFloor * 0.98 + rms * 0.02;
+    const elapsed = now - chunkStart;
+    if (heardSpeech && elapsed > MIN_CHUNK_MS && now - lastSpeechAt > PAUSE_MS) cut(); // end of a sentence
+    else if (!heardSpeech && elapsed > chunkMs) cut(); // nothing said: recycle the chunk
     frame = requestAnimationFrame(meter);
   };
-  meter();
 
   const recordOne = () => {
     if (!running) return;
     const parts = [];
     const startedAt = Date.now();
+    chunkStart = startedAt;
+    heardSpeech = false;
     peak = 0;
     recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
     recorder.ondataavailable = (event) => { if (event.data?.size) parts.push(event.data); };
@@ -58,9 +76,11 @@ export async function startChunkRecorder({ chunkMs = 4000, onChunk, onLevel = ()
       if (parts.length) onChunk(new Blob(parts, { type }), { peak: chunkPeak, startedAt, endedAt: Date.now() });
     };
     recorder.start();
-    timer = setTimeout(() => { if (recorder.state !== "inactive") recorder.stop(); }, chunkMs);
+    clearTimeout(timer);
+    timer = setTimeout(cut, MAX_CHUNK_MS);
   };
   recordOne();
+  meter();
 
   return {
     stop() {

@@ -2,423 +2,320 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Flow Read Deck</title>
+<title>Flow Read</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=block" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAF7F2; --card:#FFFFFF; --ink:#17211F; --muted:#5A6663; --line:#E4DED4;
-  --teal:#0F766E; --teal-d:#0B5952; --teal-soft:#DDEFEB; --warm:#C9702A; --warm-soft:#F8E8D8;
+  --paper:#FBFAF7; --ink:#1B1B1A; --soft:#3A3A38; --muted:#77756F; --rule:#DAD6CC;
+  --accent:#0F766E;
 }
 @page{ size:1920px 1080px; margin:0 }
 *{ box-sizing:border-box; margin:0; padding:0 }
-html,body{ background:var(--bg) }
-body{ font-family:"Inter","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif; color:var(--ink);
+html,body{ background:var(--paper) }
+body{ font-family:"IBM Plex Sans","Noto Sans Devanagari","Noto Sans Bengali",system-ui,sans-serif; color:var(--ink);
   -webkit-print-color-adjust:exact; print-color-adjust:exact }
-.slide{ width:1920px; height:1080px; position:relative; overflow:hidden; padding:96px 128px 120px;
-  page-break-after:always; break-after:page; background:var(--bg) }
+.slide{ width:1920px; height:1080px; position:relative; overflow:hidden; padding:96px 120px 110px;
+  page-break-after:always; break-after:page; background:var(--paper) }
 .slide:last-child{ page-break-after:auto; break-after:auto }
-.kicker{ font-size:24px; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); font-weight:700; margin-bottom:22px }
-h1{ font-size:132px; line-height:1; letter-spacing:-.02em }
-h2{ font-size:68px; line-height:1.08; letter-spacing:-.01em; max-width:1500px }
-h3{ font-size:34px; line-height:1.2 }
-p,li{ font-size:30px; line-height:1.42 }
+
+h1,h2,.serif{ font-family:"Source Serif 4","Noto Sans Devanagari","Noto Sans Bengali",Georgia,serif; font-weight:500; letter-spacing:-.01em }
+h1{ font-size:150px; line-height:1; letter-spacing:-.025em }
+h2{ font-size:62px; line-height:1.12; max-width:1480px }
+p{ font-size:27px; line-height:1.5; color:var(--soft) }
+.small{ font-size:22px; line-height:1.45 }
 .muted{ color:var(--muted) }
-.teal{ color:var(--teal) }
-.fn{ position:absolute; left:128px; right:128px; bottom:44px; font-size:17px; line-height:1.4; color:var(--muted) }
-.pg{ position:absolute; right:128px; top:52px; font-size:20px; color:var(--muted) }
-.brand{ position:absolute; left:128px; top:52px; font-size:20px; color:var(--muted); display:flex; align-items:center; gap:10px }
-.dot{ width:14px; height:14px; border-radius:50%; background:var(--teal); display:inline-block }
-.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:56px }
-.grid3{ display:grid; grid-template-columns:repeat(3,1fr); gap:44px }
-.grid4{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px }
-.card{ background:var(--card); border:2px solid var(--line); border-radius:28px; padding:40px 40px }
-.card h3{ margin-bottom:14px }
-.card p{ font-size:27px }
-.big{ font-size:120px; font-weight:700; line-height:1; color:var(--teal); letter-spacing:-.02em }
-.mid{ font-size:76px; font-weight:700; line-height:1; color:var(--teal) }
-.tag{ display:inline-block; font-size:20px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:8px 16px; border-radius:999px; background:var(--teal-soft); color:var(--teal-d) }
-.tag.warm{ background:var(--warm-soft); color:#8A4A15 }
+.acc{ color:var(--accent) }
+.label{ font-size:20px; color:var(--muted); letter-spacing:.02em; margin-bottom:10px }
 
-/* title */
-.title{ background:var(--teal); color:#fff; display:flex; flex-direction:column; justify-content:center }
-.title h1{ font-size:180px; color:#fff }
-.title .tl{ font-size:64px; margin-top:28px; color:#E8F6F3 }
-.title .one{ font-size:34px; margin-top:56px; max-width:1240px; line-height:1.4; color:#fff }
-.title .meta{ position:absolute; left:128px; bottom:64px; font-size:22px; color:#CBE9E4 }
-.bubble-hero{ position:absolute; right:180px; top:300px; width:380px; height:380px; border-radius:50%; background:#13867D;
-  display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 40px rgba(255,255,255,.06),0 0 0 90px rgba(255,255,255,.04) }
-.bubble-hero span{ font-size:100px; font-weight:700; color:#fff }
+.pg{ position:absolute; right:120px; bottom:44px; font-size:18px; color:var(--muted) }
+.fn{ position:absolute; left:120px; right:240px; bottom:40px; font-size:16px; line-height:1.45; color:var(--muted) }
 
-/* story */
-.story{ display:grid; grid-template-columns:repeat(4,1fr); gap:32px; margin-top:80px }
-.story .card{ padding:40px 36px; min-height:560px }
-.story .card p{ font-size:31px; line-height:1.45 }
-.story .card h3{ font-size:36px; margin-bottom:18px }
+.shot{ display:block; border:1px solid var(--rule); border-radius:14px; background:#fff }
 
-/* tools compare */
-.row{ display:grid; grid-template-columns:330px 1fr; gap:36px; padding:24px 0; border-top:2px solid var(--line); align-items:baseline }
-.row:last-child{ border-bottom:2px solid var(--line) }
-.row b{ font-size:30px }
-.row p{ font-size:28px }
+/* ledger rows: label column + text */
+.ledger{ margin-top:56px; border-top:1.5px solid var(--ink) }
+.ledger .r{ display:grid; grid-template-columns:300px 1fr; gap:48px; padding:24px 0; border-bottom:1px solid var(--rule); align-items:baseline }
+.ledger .k{ font-size:24px; color:var(--muted) }
+.ledger .v{ font-size:28px; line-height:1.45; color:var(--ink) }
+.ledger.big .r{ padding:34px 0 } .ledger.big .v{ font-size:33px } .ledger.big .k{ font-size:26px }
 
-/* voice first */
-.flowline{ display:grid; grid-template-columns:1fr 120px 1fr; align-items:center; gap:0; margin-top:60px }
-.say{ background:var(--warm-soft); border-radius:28px; padding:36px 40px }
-.read{ background:var(--teal-soft); border-radius:28px; padding:36px 40px }
-.arrow{ text-align:center; font-size:72px; color:var(--teal); font-weight:700 }
-
-/* phones */
-.phones{ display:grid; grid-template-columns:repeat(3,1fr); gap:56px; margin-top:24px }
-.pcol{ display:flex; flex-direction:column; align-items:center }
-.pcol h3{ margin-top:22px; font-size:32px }
-.pcol p{ font-size:22px; text-align:center; max-width:500px; color:var(--muted); line-height:1.35; margin-top:6px }
-.phone{ width:340px; height:610px; border-radius:46px; border:11px solid #1C2624; background:#fff; position:relative; overflow:hidden;
-  box-shadow:0 18px 40px rgba(23,33,31,.14) }
-.ph-top{ background:var(--teal); color:#fff; padding:28px 18px 12px; font-size:17px; font-weight:700 }
-.ph-top small{ display:block; font-weight:400; font-size:13px; opacity:.85 }
-.ph-body{ padding:12px 12px; font-size:15px; line-height:1.35 }
-.msg{ background:#fff; border:1px solid #E6E1D8; border-radius:14px; padding:9px 11px; margin-bottom:9px; max-width:94% }
-.msg .who{ font-size:12px; color:var(--teal); font-weight:700; margin-bottom:2px }
-.msg .orig{ font-size:14px; color:#2A3331 }
-.msg .en{ margin-top:6px; padding-top:6px; border-top:1px dashed #BFD9D4; font-size:15px; color:var(--teal-d); font-weight:700 }
-.chatbg{ background:#F1ECE3; height:100% }
-.voice{ display:flex; align-items:center; gap:8px; font-size:13px; color:#444 }
-.voice .pl{ width:26px; height:26px; border-radius:50%; background:var(--teal); position:relative }
-.voice .pl:after{ content:""; position:absolute; left:10px; top:7px; border-left:9px solid #fff; border-top:6px solid transparent; border-bottom:6px solid transparent }
-.wave{ flex:1; height:16px; background:repeating-linear-gradient(90deg,#9FB9B4 0 3px,transparent 3px 6px); border-radius:4px }
-.flowb{ position:absolute; right:16px; bottom:86px; width:66px; height:66px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; box-shadow:0 6px 18px rgba(15,118,110,.45), 0 0 0 6px rgba(15,118,110,.18) }
-.tabs{ position:absolute; left:0; right:0; bottom:0; height:58px; border-top:1px solid #E6E1D8; background:#fff; display:flex; justify-content:space-around; align-items:center; font-size:14px; color:#7A8582 }
-.tabs .on{ color:var(--teal); font-weight:700 }
-.cap{ padding:14px 18px; }
-.cap .c{ font-size:26px; line-height:1.25; font-weight:700; color:var(--ink) }
-.cap .o{ font-size:14px; color:#8A9491; margin:4px 0 16px }
-.cap .c.dim{ color:#6B7673 }
-.sizes{ display:flex; gap:8px; padding:10px 18px 0 }
-.sizes span{ border:1px solid #CFC8BC; border-radius:10px; padding:3px 10px; font-size:14px }
-.sizes span.on{ background:var(--teal); color:#fff; border-color:var(--teal) }
-.startbtn{ position:absolute; left:18px; right:18px; bottom:72px; height:52px; border-radius:26px; background:#B4412F; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:17px }
-.callhead{ background:#1C2624; color:#fff; padding:26px 18px 14px; text-align:center }
-.callhead b{ font-size:18px } .callhead small{ display:block; font-size:13px; opacity:.8; margin-top:2px }
-.chips{ display:flex; flex-wrap:wrap; gap:6px; padding:6px 12px }
-.chip{ border:1.5px solid var(--teal); color:var(--teal-d); border-radius:999px; padding:5px 10px; font-size:13px; font-weight:700 }
-.reply{ margin:8px 12px; background:var(--teal); color:#fff; border-radius:14px; padding:9px 12px; font-size:14px }
-.reply .tr{ font-size:14px; opacity:.9; margin-top:4px }
-
-/* pipeline */
-.pipe{ display:flex; align-items:stretch; gap:0; margin-top:28px }
-.node{ background:#fff; border:2px solid var(--line); border-radius:22px; padding:22px 22px; width:290px }
-.node b{ display:block; font-size:25px; margin-bottom:6px }
-.node span{ font-size:20px; color:var(--muted); line-height:1.35; display:block }
-.node.hl{ border-color:var(--teal); background:var(--teal-soft) }
-.node.wm{ border-color:#E3C3A2; background:var(--warm-soft) }
-.ar{ width:52px; display:flex; align-items:center; justify-content:center; font-size:40px; color:var(--teal); font-weight:700 }
-.lane{ font-size:22px; font-weight:700; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-top:40px }
+/* numbers */
+.num{ font-family:"Source Serif 4",Georgia,serif; font-weight:500; font-size:104px; line-height:1; letter-spacing:-.02em }
+.nrow{ display:grid; grid-template-columns:330px 1fr; gap:40px; padding:38px 0; border-bottom:1px solid var(--rule); align-items:center }
+.nrow p{ font-size:27px }
 
 /* tables */
 table{ border-collapse:collapse; width:100% }
-th{ text-align:left; font-size:19px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); padding:0 14px 12px; border-bottom:2px solid var(--ink) }
-td{ font-size:19.5px; line-height:1.3; padding:10px 14px; vertical-align:top; border-bottom:1.5px solid var(--line) }
-td:first-child{ font-weight:700; width:250px }
-td.cost{ width:330px; color:var(--teal-d); font-weight:700 }
+th{ text-align:left; font-weight:500; font-size:18px; color:var(--muted); padding:0 18px 12px 0; border-bottom:1.5px solid var(--ink) }
+td{ font-size:19px; line-height:1.36; padding:12px 18px 12px 0; vertical-align:top; border-bottom:1px solid var(--rule); color:var(--soft) }
+td:first-child{ color:var(--ink); font-weight:500 }
 
-/* market */
-.funnel{ display:flex; flex-direction:column; gap:24px; margin-top:48px }
-.fl{ display:grid; grid-template-columns:200px 360px 1fr; align-items:center; gap:36px; background:#fff; border:2px solid var(--line); border-radius:24px; padding:26px 36px }
-.fl .lbl{ font-size:30px; font-weight:700; color:var(--muted) }
-.fl .n{ font-size:84px; font-weight:700; color:var(--teal); line-height:1 }
-.fl p{ font-size:25px }
+/* steps */
+.steps{ display:grid; gap:28px; margin-top:18px }
+.steps .s{ border-top:1.5px solid var(--ink); padding-top:16px }
+.steps .s .n{ font-size:18px; color:var(--muted); margin-bottom:8px }
+.steps .s b{ display:block; font-weight:600; font-size:28px; margin-bottom:6px; color:var(--ink) }
+.steps .s span{ display:block; font-size:23px; line-height:1.4; color:var(--soft) }
+.steps .s.api{ border-top-color:var(--accent) }
+.steps .s.api b{ color:var(--accent) }
 
-/* phases */
-.phases{ display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:44px }
-.phase{ background:#fff; border:2px solid var(--line); border-radius:26px; padding:32px 34px; border-top:10px solid var(--teal) }
-.phase:nth-child(2){ border-top-color:#3E9A8F } .phase:nth-child(3){ border-top-color:var(--warm) }
-.phase h3{ font-size:31px; margin:12px 0 12px }
-.phase li{ font-size:22.5px; line-height:1.38; margin-left:24px; margin-bottom:6px }
-.strip{ display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:28px }
-.strip .card{ padding:26px 32px } .strip p{ font-size:22.5px } .strip h3{ font-size:26px; margin-bottom:8px }
+ul.plain{ list-style:none }
+ul.plain li{ font-size:26px; line-height:1.45; color:var(--soft); padding:12px 0; border-bottom:1px solid var(--rule) }
+ul.plain li:first-child{ border-top:1px solid var(--rule) }
 
-ul.clean{ list-style:none } ul.clean li{ padding-left:40px; position:relative; margin-bottom:18px }
-ul.clean li:before{ content:""; position:absolute; left:0; top:15px; width:16px; height:16px; border-radius:50%; background:var(--teal) }
-
-.src li{ font-size:22px; line-height:1.4; margin-bottom:12px; margin-left:26px }
-.src a{ color:var(--teal-d); text-decoration:none }
+table.dep td{ font-size:19.5px; line-height:1.32; padding:10px 22px 10px 0 } table.dep th{ font-size:19px }
+.src li{ font-size:20px; line-height:1.42; margin-bottom:12px; margin-left:26px; color:var(--soft); break-inside:avoid }
 </style>
 </head>
 <body>
 
 <!-- 1 TITLE -->
-<section class="slide title">
-  <div class="kicker" style="color:#BFE6E0">Everyday access for all</div>
+<section class="slide" style="padding-top:150px">
   <h1>Flow Read</h1>
-  <div class="tl">Everyone speaks. He reads.</div>
-  <div class="one">The reading side of Wispr Flow. Bengali, Hindi and Hinglish speech becomes clean, complete English text for deaf and hard-of-hearing people in India.</div>
-  <div class="bubble-hero"><span>Aa</span></div>
-  <div class="meta">Wispr x Scaler HackOS, Round 2 &nbsp;·&nbsp; Inspired by Wispr Flow, not affiliated</div>
+  <p class="serif" style="font-size:44px; line-height:1.3; color:var(--ink); margin-top:48px; max-width:1050px">It turns Bengali, Hindi and Hinglish speech into clean, complete English text for deaf and hard-of-hearing people in India. I started building it for my brother.</p>
+  <p style="margin-top:36px; max-width:980px">You could call it the reading side of Wispr Flow: other people talk, and he reads.</p>
+  <p class="small muted" style="position:absolute; left:120px; bottom:72px">Wispr x Scaler HackOS, Round 2. Inspired by Wispr Flow, not affiliated.<br>flow-read-kappa.vercel.app</p>
+  <img class="shot" src="img/read-voice-note.png" style="position:absolute; right:150px; top:110px; height:860px">
 </section>
 
 <!-- 2 STORY -->
 <section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">02</div>
-  <div class="kicker" style="margin-top:40px">Why I'm building this</div>
-  <h2>My brother is speech- and hearing-impaired.</h2>
-  <div class="story">
-    <div class="card"><span class="tag">At work</span><h3 style="margin-top:22px">Google Translate, every day</h3><p>His employers' WhatsApp group writes in Bengali, Hindi and Hinglish. He copies each message into Google Translate, one by one.</p></div>
-    <div class="card"><span class="tag">At home</span><h3 style="margin-top:22px">Paper and WhatsApp</h3><p>Not everyone at home knows sign language. I write things down for him on paper or on WhatsApp.</p></div>
-    <div class="card"><span class="tag">Family events</span><h3 style="margin-top:22px">Left out</h3><p>He relies on someone to explain what is being said. Often he feels left out.</p></div>
-    <div class="card"><span class="tag warm">On the road</span><h3 style="margin-top:22px">Strangers as ears</h3><p>Many Zomato and Blinkit delivery partners can't hear customer calls. They ask strangers to listen for them.</p></div>
+  <h2>My brother is speech- and hearing-impaired, and the people around him talk in Bengali, Hindi and Hinglish.</h2>
+  <div class="ledger big" style="max-width:1560px; margin-top:72px">
+    <div class="r"><div class="k">At work</div><div class="v">His employers' WhatsApp group writes in Bengali, Hindi and Hinglish. He copies each message into Google Translate, one by one.</div></div>
+    <div class="r"><div class="k">At home</div><div class="v">Not everyone at home knows sign language, so I write things down for him on paper or on WhatsApp.</div></div>
+    <div class="r"><div class="k">At family events</div><div class="v">He relies on someone to explain what is being said, and he often feels left out.</div></div>
+    <div class="r"><div class="k">Beyond our family</div><div class="v">Many Zomato and Blinkit delivery partners can't hear customer calls. They ask strangers to listen for them.</div></div>
   </div>
+  <div class="pg">2</div>
 </section>
 
 <!-- 3 PROBLEM -->
 <section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">03</div>
-  <div class="kicker" style="margin-top:40px">The problem</div>
-  <h2>The world around a deaf person in India talks. In Hindi, Bengali and everything in between.</h2>
-  <p class="muted" style="margin-top:26px; max-width:1500px">Voice notes in the work group. A customer calling with directions. Conversation at the dinner table. Most of it is code-mixed, and very little of it is ever written down.</p>
-  <div style="margin-top:44px">
-    <div class="row"><b>Dictation tools</b><p>Serve the speaker. They turn <i>your</i> voice into <i>your</i> text. The listener is left out of the loop.</p></div>
-    <div class="row"><b>Caption apps</b><p>Usually write speech down in the language it was spoken. Our users read English, so Bengali or Hindi script on screen leaves them where they started.</p></div>
-    <div class="row"><b>Sign interpreters</b><p>About 250 certified for millions of deaf people. They are booked in advance and never there for a 9 pm voice note.</p></div>
-    <div class="row"><b>Copy into Translate</b><p>One message at a time, by hand. It can't open a WhatsApp voice note, and it can't follow a phone call.</p></div>
+  <h2>Most of this talk is code-mixed, and very little of it is ever written down.</h2>
+  <p style="margin-top:28px; max-width:1360px">It comes as voice notes in the work group, a customer calling with directions, or conversation at the dinner table. Here is what he can use today, and where each one stops.</p>
+  <div class="ledger" style="margin-top:52px">
+    <div class="r"><div class="k">Dictation tools</div><div class="v">They turn the speaker's voice into the speaker's own text. The person listening isn't part of it.</div></div>
+    <div class="r"><div class="k">Caption apps</div><div class="v">They usually write speech down in the language it was spoken. The people I'm building for read English, so Bengali or Hindi script on screen leaves them where they started.</div></div>
+    <div class="r"><div class="k">Sign interpreters</div><div class="v">There are about 250 certified interpreters for millions of deaf people. They are booked in advance, and nobody books one for a 9 pm voice note.</div></div>
+    <div class="r"><div class="k">Copying into Translate</div><div class="v">One message at a time, by hand. It can't open a WhatsApp voice note, and it can't follow a phone call.</div></div>
   </div>
   <div class="fn">Interpreter count: The World (PRI), "With a deaf community of millions, hearing India is only just beginning to sign", Jan 2017 (~250 certified; other reports cite ~310).</div>
+  <div class="pg">3</div>
 </section>
 
-<!-- 4 WHO + HOW OFTEN -->
+<!-- 4 NUMBERS -->
 <section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">04</div>
-  <div class="kicker" style="margin-top:40px">Who has this problem, and how often</div>
-  <h2>Millions of people, every day.</h2>
-  <div class="grid3" style="margin-top:56px">
-    <div><div class="big">5.07M</div><p style="margin-top:18px"><b>people with a hearing disability</b> counted in Census 2011, 18.9% of all disabled people. NSS 2018 found 296 per lakh, about 0.3% of the population.</p></div>
-    <div><div class="big">~63M</div><p style="margin-top:18px"><b>people with significant hearing impairment</b> in India, est. 6.3% of the population (WHO estimate).</p></div>
-    <div><div class="big">~250</div><p style="margin-top:18px"><b>certified sign-language interpreters</b> for all of them (est.).</p></div>
-  </div>
-  <div class="grid3" style="margin-top:56px">
-    <div class="card" style="padding:28px 32px"><h3 style="font-size:28px">Every message</h3><p style="font-size:24px">WhatsApp had 53 crore users in India in 2021. Work, family and school groups run on it, voice notes included.</p></div>
-    <div class="card" style="padding:28px 32px"><h3 style="font-size:28px">Every delivery</h3><p style="font-size:24px">Zomato alone reports 1,000+ hearing- and speech-impaired delivery partners. Customers call them with directions.</p></div>
-    <div class="card" style="padding:28px 32px"><h3 style="font-size:28px">Every conversation</h3><p style="font-size:24px">Meals, family events, shop counters, site meetings. Talk he can't follow without someone to explain.</p></div>
+  <h2>Millions of people in India have this problem, and about 250 certified interpreters serve all of them.</h2>
+  <div style="display:grid; grid-template-columns:1020px 1fr; gap:100px; margin-top:52px">
+    <div style="border-top:1.5px solid var(--ink)">
+      <div class="nrow"><div class="num">5.07M</div><p>people with a hearing disability counted in Census 2011, 18.9% of all disabled people. NSS 2018 found 296 per lakh, about 0.3% of the population.</p></div>
+      <div class="nrow"><div class="num">~63M</div><p>people in India with significant hearing impairment, an estimated 6.3% of the population (WHO estimate).</p></div>
+      <div class="nrow"><div class="num acc">~250</div><p>certified sign-language interpreters for all of them (estimate).</p></div>
+    </div>
+    <div style="padding-top:26px">
+      <div class="label">How often it comes up</div>
+      <p style="font-size:27px; margin-top:6px">WhatsApp had 53 crore users in India in 2021. Work, family and school groups run on it, voice notes included.</p>
+      <p style="font-size:27px; margin-top:26px">Zomato alone reports 1,000+ hearing- and speech-impaired delivery partners, and customers call them with directions.</p>
+      <p style="font-size:27px; margin-top:26px">Then there is talk at meals, family events, shop counters and site meetings, which he can't follow without someone to explain.</p>
+    </div>
   </div>
   <div class="fn">Census 2011 via MoSPI, "Disabled Persons in India: A Statistical Profile 2016". NSS 76th round (Jul-Dec 2018), Report 583, as cited in Radheshyam et al., BMC Public Health (IIPS). WHO India, World Hearing Day. The World (PRI), 2017. PIB/MeitY, IT Rules 2021 release, 25 Feb 2021. Zomato PwD release, Oct 2025 (afaqs, SME Street).</div>
+  <div class="pg">4</div>
 </section>
 
 <!-- 5 VOICE FIRST -->
 <section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">05</div>
-  <div class="kicker" style="margin-top:40px">Why voice first</div>
-  <h2>The bottleneck is on the hearing side.</h2>
-  <div class="grid3" style="margin-top:56px">
-    <div><h3 class="teal">Typing is hard for them</h3><p style="margin-top:12px">My mum and uncles from Bihar find typing hard. Everyone can speak.</p></div>
-    <div><h3 class="teal">Voice is already the input</h3><p style="margin-top:12px">Voice notes, calls and table talk already happen. Nobody has to change how they talk.</p></div>
-    <div><h3 class="teal">Full text, never a summary</h3><p style="margin-top:12px">Every name, number, floor, time and landmark stays in the English text.</p></div>
+  <h2>My mum and uncles from Bihar find typing hard, but everyone can speak. So Flow Read works from voice.</h2>
+  <div style="display:grid; grid-template-columns:1060px 1fr; gap:100px; margin-top:80px">
+    <div>
+      <div class="label">A customer says, in Hindi</div>
+      <p class="serif" style="font-size:50px; line-height:1.45; color:var(--soft)">"गेट से अंदर आके लेफ्ट साइड मुड़ जाना, मंदिर के बाद वाली बिल्डिंग है।"</p>
+      <div class="label" style="margin-top:64px">He reads</div>
+      <p class="serif" style="font-size:66px; line-height:1.25; color:var(--ink)">"Come in through the gate and turn left; it is the building after the temple."</p>
+    </div>
+    <div style="border-left:1px solid var(--rule); padding-left:48px">
+      <p style="font-size:28px">Voice notes, calls and talk at the table already happen, so nobody has to change how they talk.</p>
+      <p style="font-size:28px; margin-top:30px">The app translates the whole message and doesn't summarise it. Every name, number, floor, time and landmark stays in the English.</p>
+      <p style="font-size:28px; margin-top:30px">Replies go back as voice too. He taps an English reply and the phone speaks it in Hindi or Bengali, so the hearing person never has to read or type.</p>
+    </div>
   </div>
-  <div class="flowline" style="margin-top:72px">
-    <div class="say"><span class="tag warm">Customer says (Hindi)</span><p style="font-size:34px; margin-top:18px; font-weight:600">"गेट से अंदर आके लेफ्ट साइड मुड़ जाना, मंदिर के बाद वाली बिल्डिंग है।"</p></div>
-    <div class="arrow">&rarr;</div>
-    <div class="read"><span class="tag">He reads (English)</span><p style="font-size:34px; margin-top:18px; font-weight:700">"Come in through the gate and turn left; it is the building after the temple."</p></div>
-  </div>
-  <p style="margin-top:56px; font-size:30px; max-width:1560px">Replies go back as voice too. He taps an English reply and the phone speaks it in Hindi or Bengali, so the hearing person never has to read or type.</p>
+  <div class="pg">5</div>
 </section>
 
-<!-- 6 PRODUCT -->
+<!-- 6 PRODUCT: MESSAGES -->
 <section class="slide" style="padding-top:88px">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">06</div>
-  <div class="kicker" style="margin-top:36px">The product: one mobile web app, three modes</div>
-  <div class="phones">
-    <div class="pcol">
-      <div class="phone"><div class="chatbg">
-        <div class="ph-top">Kolkata Site Team<small>Ranjit da, Sunil, Pooja, You</small></div>
-        <div class="ph-body">
-          <div class="msg"><div class="who">Ranjit da</div><div class="orig">আজ সাড়ে দশটায় সবাই সল্টলেক সেক্টর ফাইভের সাইটে চলে আসবে।</div><div class="en">Everyone come to the Salt Lake Sector Five site at 10:30 today.</div></div>
-          <div class="msg"><div class="who">Sunil</div><div class="voice"><span class="pl"></span><span class="wave"></span>0:08</div><div class="en">Bhaiya, 20 bags of cement arrive by 2 pm today. Unload at gate 2; gate 1 is closed.</div></div>
-          <div class="msg"><div class="who">Pooja</div><div class="orig">kal 9 baje site pe aa jana, cement ka order 40 bags ka confirm ho gaya hai</div></div>
-        </div>
-        <div class="flowb">Flow</div>
-        <div class="tabs"><span class="on">Read</span><span>Live</span><span>Call</span></div>
-      </div></div>
-      <h3>1 · Read</h3>
-      <p>Tap the floating Flow bubble, then any message or voice note. Complete English appears under it. Paste text or upload a voice note too.</p>
-    </div>
-    <div class="pcol">
-      <div class="phone">
-        <div class="ph-top">Live captions<small>Phone on the table</small></div>
-        <div class="sizes"><span>A</span><span class="on">A+</span><span>A++</span></div>
-        <div class="cap">
-          <div class="c dim">Son, Pinki didi's wedding is on Sunday. We will all leave at seven in the morning.</div><div class="o">बेटा, इतवार को पिंकी दीदी की शादी है।</div>
-          <div class="c">After the meal we'll all take a photo together, so don't leave early.</div><div class="o">খাওয়ার পরে আমরা সবাই একসাথে ছবি তুলব।</div>
-        </div>
-        <div class="startbtn">Stop listening</div>
-        <div class="tabs"><span>Read</span><span class="on">Live</span><span>Call</span></div>
-      </div>
-      <h3>2 · Live captions</h3>
-      <p>Tap Start. Big English captions arrive every few seconds, newest at the bottom, with the original line small and grey.</p>
-    </div>
-    <div class="pcol">
-      <div class="phone">
-        <div class="callhead"><b>Customer</b><small>+91 98xxx · on speaker · Hindi</small></div>
-        <div class="cap" style="padding:12px 16px 4px">
-          <div class="c" style="font-size:21px">Hello bhaiya, yes, I placed the order. Third floor, B wing.</div><div class="o" style="margin-bottom:8px">हेलो भैया, हाँ मैंने ही ऑर्डर किया है। थर्ड फ्लोर, बी विंग।</div>
-          <div class="c" style="font-size:21px">Okay, tell the guard flat 302, he will let you in.</div><div class="o" style="margin-bottom:6px">अच्छा, गार्ड को बोलो फ्लैट तीन सौ दो।</div>
-        </div>
-        <div class="reply">I'm at the gate<div class="tr">मैं गेट पर हूँ। &nbsp;(spoken aloud)</div></div>
-        <div class="chips">
-          <span class="chip">Coming in 2 minutes</span><span class="chip">Which floor?</span><span class="chip">I am deaf, I read your words as text. Please speak slowly.</span>
-        </div>
-        <div class="tabs"><span>Read</span><span>Live</span><span class="on">Call</span></div>
-      </div>
-      <h3>3 · Call captions</h3>
-      <p>For delivery partners on speakerphone. The customer's speech becomes captions. A tapped reply is spoken in Hindi or Bengali.</p>
-    </div>
+  <div style="position:absolute; left:120px; top:96px; width:790px">
+    <h2 style="font-size:52px">For messages and voice notes, the full English appears under each one.</h2>
+    <p style="margin-top:40px; font-size:27px">These are screens from the working app, using a demo work group. On the left, Ranjit da's message was written in Bengali. On the right, Sunil sent a voice note in Hindi.</p>
+    <p style="margin-top:26px; font-size:27px">Under each one is the whole message in English. The time, the 20 bags of cement and both gate numbers are all kept.</p>
+    <p style="margin-top:26px; font-size:27px">In the web app today, you can also paste a message or upload a voice note. A floating bubble that sits over WhatsApp itself is on the Android roadmap.</p>
   </div>
+  <img class="shot" src="img/read-site-group-2.png" style="position:absolute; left:960px; top:96px; height:870px">
+  <img class="shot" src="img/read-site-group.png" style="position:absolute; left:1420px; top:96px; height:870px">
+  <div class="pg">6</div>
 </section>
 
-<!-- 7 HOW IT WORKS -->
-<section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">07</div>
-  <div class="kicker" style="margin-top:40px">How it works</div>
-  <h2>Two API calls per 4-second chunk.</h2>
-  <div class="lane">Listening: speech to English text</div>
-  <div class="pipe">
-    <div class="node"><b>Mic or voice note</b><span>MediaRecorder in the browser, or an uploaded .opus/.m4a/.mp3 file</span></div>
-    <div class="ar">&rarr;</div>
-    <div class="node"><b>~4 s chunks</b><span>Sent as base64 JSON. Silent chunks are skipped.</span></div>
-    <div class="ar">&rarr;</div>
-    <div class="node hl"><b>ElevenLabs Scribe</b><span>Speech-to-text with automatic language detection (bn / hi / Hinglish)</span></div>
-    <div class="ar">&rarr;</div>
-    <div class="node hl"><b>LLM translation</b><span>Full, faithful English. Keeps names, numbers, floors, times, landmarks.</span></div>
-    <div class="ar">&rarr;</div>
-    <div class="node wm"><b>Caption</b><span>Large English line, original small underneath</span></div>
+<!-- 7 PRODUCT: AROUND + CALLS -->
+<section class="slide" style="padding-top:72px">
+  <h2 style="font-size:52px; max-width:1400px">With the phone on the table or on speaker, he reads what people say as they say it.</h2>
+  <div style="display:grid; grid-template-columns:355px 460px 355px 460px; gap:16px 16px; column-gap:16px; margin-top:40px; align-items:start; justify-content:space-between">
+    <img class="shot" src="img/around-table.png" style="width:355px">
+    <div style="padding:8px 24px 0 28px">
+      <div class="label">People talking around him</div>
+      <p style="font-size:24px">He taps start and puts the phone down. Large English captions arrive every few seconds, newest at the bottom, with the original line small underneath. In this demo the family switches between Hindi and Bengali.</p>
+    </div>
+    <img class="shot" src="img/call-reply.png" style="width:355px">
+    <div style="padding:8px 24px 0 28px">
+      <div class="label">Phone calls</div>
+      <p style="font-size:24px">Built for delivery partners. The customer is on speakerphone and their Hindi becomes English captions. He taps or types a reply in English and the phone speaks it in Hindi, and the screen shows both lines.</p>
+      <p style="font-size:24px; margin-top:18px">Today this uses the speakerphone and the mic. Capturing real call audio is on the roadmap.</p>
+    </div>
   </div>
-  <div class="lane">Replying: English tap to spoken Hindi or Bengali</div>
-  <div class="pipe">
-    <div class="node"><b>English reply</b><span>Quick-reply chip or typed text</span></div>
-    <div class="ar">&rarr;</div>
-    <div class="node hl"><b>LLM translation</b><span>English to the caller's detected language (default Hindi)</span></div>
-    <div class="ar">&rarr;</div>
-    <div class="node hl"><b>ElevenLabs TTS</b><span>Multilingual v2 for Hindi, v3 for Bengali</span></div>
-    <div class="ar">&rarr;</div>
-    <div class="node wm"><b>Phone speaker</b><span>The customer hears the reply. The screen shows both lines.</span></div>
-  </div>
-  <div class="grid3" style="margin-top:44px">
-    <p style="font-size:23px"><b>Swappable LLM:</b> translation runs on Gemini Flash, OpenAI or Claude, set by env var. The first provider with a key wins; OpenAI also backs up speech-to-text and TTS.</p>
-    <p style="font-size:23px"><b>Stack:</b> vanilla JS mobile web app, Node 22 API, Docker. The same handlers run on Vercel.</p>
-    <p style="font-size:23px"><b>Guards:</b> input validation, per-IP rate limit, daily request cap, 120 s audio limit. Keys never reach the browser.</p>
-  </div>
+  <div class="pg">7</div>
 </section>
 
-<!-- 8 MARKET -->
-<section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">08</div>
-  <div class="kicker" style="margin-top:40px">Addressable market</div>
-  <h2>Start with people already counted, grow into the wider group.</h2>
-  <div class="funnel">
-    <div class="fl"><div class="lbl">TAM</div><div class="n">~63M</div><p>People in India with significant hearing impairment (WHO est.), plus the families, coworkers and customers who talk to them.</p></div>
-    <div class="fl"><div class="lbl">SAM</div><div class="n">~3.5M</div><p>People with an identified hearing disability (Census 2011: 5.07M) who are online. Assumes ~70% internet reach (TRAI: 1,029M internet subscriptions, Dec 2025; subscriptions overcount people).</p></div>
-    <div class="fl"><div class="lbl">SOM, 3 yrs</div><div class="n">50k</div><p>Active users, about 1.4% of SAM. Seeded by deaf delivery partners (1,000+ at Zomato), deaf colleges and employer pilots. At an illustrative ₹299/seat/month paid by employers, that is ~₹18 crore a year.</p></div>
-  </div>
-  <div class="fn">Assumptions are ours and unverified: internet reach, SOM share, seat price. The English-output launch serves deaf people who read English; we have no reliable count of that group, so SAM will shrink until Hindi and Bengali text output ship. Sources: WHO India; MoSPI 2016; TRAI press release, Dec 2025 quarter.</div>
-</section>
-
-<!-- 9 DEPENDENCIES -->
+<!-- 8 HOW IT WORKS -->
 <section class="slide" style="padding-top:88px">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">09</div>
-  <div class="kicker" style="margin-top:36px">Downstream dependencies and risks</div>
-  <table style="margin-top:12px">
-    <tr><th>Dependency</th><th>Cost</th><th>Availability risk</th><th>Mitigation</th></tr>
-    <tr><td>ElevenLabs Scribe (speech-to-text)</td><td class="cost">$0.20 / audio hour (batch); $0.22 realtime</td><td>Single vendor; outages, price changes, accuracy on Bengali and Hinglish</td><td>OpenAI transcription fallback in the chain today. Alternates: Sarvam, AI4Bharat IndicConformer, Bhashini. On-device Whisper / Indic models later.</td></tr>
-    <tr><td>Translation LLM (Gemini Flash default; OpenAI, Claude)</td><td class="cost">Per 1M tokens in / out: Gemini 2.5 Flash $0.30 / $2.50 · GPT-4.1 mini $0.40 / $1.60 · Claude Haiku 4.5 $1 / $5</td><td>Rate limits, outages, model retirement and price changes</td><td>Provider chain: three vendors behind one interface, first available wins. Models set in env vars. Open Indic MT (IndicTrans2) later.</td></tr>
-    <tr><td>ElevenLabs TTS (replies)</td><td class="cost">$0.08 / 1k chars (Multilingual v2, v3); Flash $0.04</td><td>Bengali needs v3; voice availability</td><td>OpenAI TTS fallback. Quick-reply chips are fixed text, so their audio is cached per language at zero marginal cost.</td></tr>
-    <tr><td>Browser mic, MediaRecorder</td><td class="cost">Free</td><td>Codec differences on iOS Safari; capture stops when the screen locks</td><td>MIME detection, clear permission prompts. Native Android app on the roadmap.</td></tr>
-    <tr><td>Android overlay, accessibility and notification APIs (roadmap)</td><td class="cost">Free</td><td>SYSTEM_ALERT_WINDOW needs a manual user grant; Play policy limits AccessibilityService use</td><td>Ship share-to-Flow-Read first. Declare as an accessibility tool under Play policy; read only what the user taps.</td></tr>
-    <tr><td>Call audio on Android (roadmap)</td><td class="cost">n/a</td><td>Since Android 10, third-party apps can't capture call audio (VOICE_CALL is reserved for the system dialer); Play banned the accessibility workaround in May 2022</td><td>Speakerphone + mic today, as in the demo. Later: default-dialer role or OEM partnership.</td></tr>
-    <tr><td>WhatsApp terms</td><td class="cost">n/a</td><td>Scraping or automating WhatsApp breaks its terms</td><td>We never log in or scrape. Only content the user opens, shares, pastes or uploads.</td></tr>
+  <h2>Each 4-second chunk of speech takes two API calls.</h2>
+  <div class="label" style="margin-top:72px">Listening: speech to English text</div>
+  <div class="steps" style="grid-template-columns:repeat(5,1fr)">
+    <div class="s"><div class="n">1</div><b>Mic or voice note</b><span>MediaRecorder in the browser, or an uploaded .opus, .m4a or .mp3 file</span></div>
+    <div class="s"><div class="n">2</div><b>About 4 s chunks</b><span>Sent as base64 JSON. Silent chunks are skipped.</span></div>
+    <div class="s api"><div class="n">3</div><b>ElevenLabs Scribe</b><span>Speech-to-text with automatic language detection (Bengali, Hindi, Hinglish)</span></div>
+    <div class="s api"><div class="n">4</div><b>LLM translation</b><span>Full, faithful English that keeps names, numbers, floors, times and landmarks</span></div>
+    <div class="s"><div class="n">5</div><b>Caption</b><span>A large English line with the original small underneath</span></div>
+  </div>
+  <div class="label" style="margin-top:72px">Replying: an English tap becomes spoken Hindi or Bengali</div>
+  <div class="steps" style="grid-template-columns:repeat(5,1fr)">
+    <div class="s"><div class="n">1</div><b>English reply</b><span>A quick-reply chip or typed text</span></div>
+    <div class="s api"><div class="n">2</div><b>LLM translation</b><span>English to the caller's detected language (Hindi by default)</span></div>
+    <div class="s api"><div class="n">3</div><b>ElevenLabs voice</b><span>Multilingual v2 for Hindi, v3 for Bengali</span></div>
+    <div class="s"><div class="n">4</div><b>Phone speaker</b><span>The customer hears the reply, and the screen shows both lines</span></div>
+    <div></div>
+  </div>
+  <p style="font-size:26px; margin-top:72px; max-width:1680px">Translation runs on a swappable LLM: Gemini Flash by default, with OpenAI or Claude as alternates, set by env var. The first provider with a key wins, and OpenAI also backs up speech-to-text and the spoken replies. The app is vanilla JS on a Node 22 API in Docker, and the same handlers run on Vercel. Inputs are validated, with a per-IP rate limit, a daily request cap and a 120 s audio limit. API keys never reach the browser.</p>
+  <div class="pg">8</div>
+</section>
+
+<!-- 9 MARKET -->
+<section class="slide">
+  <h2>I'd start with about 3.5 million people who have an identified hearing disability and are online.</h2>
+  <div style="margin-top:52px; border-top:1.5px solid var(--ink); max-width:1600px">
+    <div class="nrow" style="grid-template-columns:200px 300px 1fr; padding:46px 0"><div class="label" style="margin:0; font-size:24px">TAM</div><div class="num" style="font-size:88px">~63M</div><p>People in India with significant hearing impairment (WHO estimate), plus the families, coworkers and customers who talk to them.</p></div>
+    <div class="nrow" style="grid-template-columns:200px 300px 1fr; padding:46px 0"><div class="label" style="margin:0; font-size:24px">SAM</div><div class="num acc" style="font-size:88px">~3.5M</div><p>People with an identified hearing disability (Census 2011: 5.07M) who are online. This assumes about 70% internet reach (TRAI: 1,029M internet subscriptions, Dec 2025; subscriptions overcount people).</p></div>
+    <div class="nrow" style="grid-template-columns:200px 300px 1fr; padding:46px 0"><div class="label" style="margin:0; font-size:24px">SOM, 3 years</div><div class="num" style="font-size:88px">50k</div><p>Active users, about 1.4% of SAM, starting with deaf delivery partners (1,000+ at Zomato), deaf colleges and employer pilots. At an illustrative ₹299 per seat per month paid by employers, that is about ₹18 crore a year.</p></div>
+  </div>
+  <div class="fn">The internet reach, SOM share and seat price are my assumptions and unverified. The first version outputs English, so it serves deaf people who read English. I have no reliable count of that group, so the real SAM is smaller until Hindi and Bengali text output ship. Sources: WHO India; MoSPI 2016; TRAI press release, Dec 2025 quarter.</div>
+  <div class="pg">9</div>
+</section>
+
+<!-- 10 DEPENDENCIES -->
+<section class="slide" style="padding-top:80px">
+  <h2 style="font-size:46px; max-width:1680px">Speech-to-text depends on one vendor today, and Android doesn't let third-party apps capture call audio.</h2>
+  <table class="dep" style="margin-top:26px">
+    <tr><th style="width:270px">Dependency</th><th style="width:340px">Cost</th><th style="width:540px">Availability risk</th><th>What I do about it</th></tr>
+    <tr><td>ElevenLabs Scribe (speech-to-text)</td><td>$0.20 per audio hour (batch); $0.22 realtime</td><td>A single vendor. Outages, price changes, and accuracy on Bengali and Hinglish.</td><td>OpenAI transcription is already the fallback in the chain. Alternates are Sarvam, AI4Bharat IndicConformer and Bhashini, and on-device Whisper or Indic models later.</td></tr>
+    <tr><td>Translation LLM (Gemini Flash by default; OpenAI, Claude)</td><td>Per 1M tokens in / out: Gemini 2.5 Flash $0.30 / $2.50; GPT-4.1 mini $0.40 / $1.60; Claude Haiku 4.5 $1 / $5</td><td>Rate limits, outages, model retirement and price changes.</td><td>Three vendors sit behind one interface and the first available one is used. Models are set in env vars. Open Indic translation (IndicTrans2) later.</td></tr>
+    <tr><td>ElevenLabs voice (spoken replies)</td><td>$0.08 per 1k chars (Multilingual v2, v3); Flash $0.04</td><td>Bengali needs v3. Voice availability.</td><td>OpenAI TTS fallback. Quick-reply chips are fixed text, so their audio is cached per language at zero marginal cost.</td></tr>
+    <tr><td>Browser mic (MediaRecorder)</td><td>Free</td><td>Codec differences on iOS Safari. Capture stops when the screen locks.</td><td>MIME detection and clear permission prompts. A native Android app is on the roadmap.</td></tr>
+    <tr><td>Android overlay, accessibility and notification APIs (roadmap)</td><td>Free</td><td>SYSTEM_ALERT_WINDOW needs a manual user grant, and Play policy limits AccessibilityService use.</td><td>Ship share-to-Flow-Read first. Declare the app as an accessibility tool under Play policy, and read only what the user taps.</td></tr>
+    <tr><td>Call audio on Android (roadmap)</td><td>n/a</td><td>Since Android 10, third-party apps can't capture call audio (VOICE_CALL is reserved for the system dialer). Play banned the accessibility workaround in May 2022.</td><td>Speakerphone and mic today, as in the demo. Later, the default-dialer role or an OEM partnership.</td></tr>
+    <tr><td>WhatsApp terms</td><td>n/a</td><td>Scraping or automating WhatsApp breaks its terms.</td><td>Flow Read never logs in to WhatsApp or scrapes it. It only sees content the user opens, shares, pastes or uploads.</td></tr>
   </table>
   <div class="fn">Prices from elevenlabs.io/pricing/api, Google AI Studio pricing, OpenAI model docs and Anthropic pricing docs, checked 30 Nov 2026. Android call audio: Android 10 change and Google Play policy (The Register, Android Authority, Apr 2022).</div>
+  <div class="pg">10</div>
 </section>
 
-<!-- 10 UNIT COST -->
+<!-- 11 UNIT COST -->
 <section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">10</div>
-  <div class="kicker" style="margin-top:40px">Cost per active user</div>
-  <h2>About $2.50 a month for a typical user.</h2>
-  <div class="grid3" style="margin-top:56px">
-    <div class="card"><span class="tag">Light</span><div class="mid" style="margin-top:22px">$1.20</div><p class="muted" style="margin-top:10px">≈ ₹105 / month</p><p style="margin-top:18px">5 min of speech a day, 2 spoken replies a day</p></div>
-    <div class="card" style="border-color:var(--teal)"><span class="tag">Typical</span><div class="mid" style="margin-top:22px">$2.55</div><p class="muted" style="margin-top:10px">≈ ₹225 / month</p><p style="margin-top:18px">10 min of speech a day, 5 spoken replies a day</p></div>
-    <div class="card"><span class="tag warm">Heavy (delivery shift)</span><div class="mid" style="margin-top:22px">$8.25</div><p class="muted" style="margin-top:10px">≈ ₹725 / month</p><p style="margin-top:18px">30 min of call speech a day, 20 spoken replies a day</p></div>
-  </div>
-  <p style="margin-top:44px; font-size:25px; max-width:1660px"><b>Typical breakdown (5 audio hours a month):</b> speech-to-text 5 h x $0.20 = $1.00 · translation on Gemini 2.5 Flash, 4,500 chunks x ~350 tokens in, ~40 out = $0.92 · TTS 7,500 chars x $0.08/1k = $0.60 · reply translation ≈ $0.03.</p>
-  <p style="margin-top:18px; font-size:25px; max-width:1660px"><b>Same translation load on the alternates:</b> GPT-4.1 mini $0.92 · Claude Haiku 4.5 $2.48.</p>
-  <p class="muted" style="margin-top:18px; font-size:25px; max-width:1660px">Levers: cached audio for quick replies, switching the translation LLM by price, batching chunks per call, and on-device speech models later. Fair-use cap on the free tier keeps heavy use on paid seats.</p>
-  <div class="fn">Our estimate from list prices (ElevenLabs Scribe batch $0.20/h, TTS $0.08/1k chars; Gemini 2.5 Flash $0.30/$2.50, GPT-4.1 mini $0.40/$1.60, Claude Haiku 4.5 $1/$5 per 1M tokens). Token counts per chunk are assumptions; Gemini thinking tokens bill as output, so thinking stays off. ₹88 = $1 assumed.</div>
-</section>
-
-<!-- 11 ROLLOUT + GTM -->
-<section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">11</div>
-  <div class="kicker" style="margin-top:40px">Rollout and go-to-market</div>
-  <h2>Start with one workplace, then widen.</h2>
-  <div class="phases">
-    <div class="phase"><span class="tag">Phase 0 · now</span><h3>My brother's workplace</h3><ul>
-      <li>He uses it daily on the real work WhatsApp group</li>
-      <li>Fix what breaks on real Bengali, Hindi and Hinglish</li>
-      <li>Goal: no more copying into Google Translate</li></ul></div>
-    <div class="phase"><span class="tag">Phase 1 · 0-6 months</span><h3>Deaf community and families</h3><ul>
-      <li>All India Federation of the Deaf, National Association of the Deaf, ISLRTC</li>
-      <li>Deaf schools and colleges; ISL creators on YouTube and Instagram</li>
-      <li>Deaf WhatsApp and Telegram groups; families of deaf people</li></ul></div>
-    <div class="phase"><span class="tag warm">Phase 2 · 6-18 months</span><h3>Platforms and employers</h3><ul>
-      <li>Delivery platforms with deaf partners: Zomato (1,000+, Project ZEAL), Blinkit (silent store, Delhi)</li>
-      <li>Employers with RPwD Act 2016 reasonable-accommodation duties</li>
-      <li>CSR budgets to sponsor seats</li>
-      <li>Gig workforce: 7.7M in 2020-21, projected 23.5M by 2029-30</li></ul></div>
-  </div>
-  <div class="strip">
-    <div class="card"><h3>Pricing</h3><p>Free for individuals up to a fair-use cap. Employers, delivery platforms and CSR programs pay per seat (illustrative ₹299/month).</p></div>
-    <div class="card"><h3>Metrics we watch</h3><p>Weekly active users · minutes captioned per user · translations flagged wrong · replies sent per call · cost per active user.</p></div>
-  </div>
-  <div class="fn">Zomato: 5,000+ PwD delivery partners incl. 1,000+ hearing- and speech-impaired, Oct 2025 (afaqs; SME Street). Blinkit silent store: Outlook Startup. Gig workforce: 7.7M (2020-21), projected 23.5M by 2029-30 (NITI Aayog, June 2022).</div>
-</section>
-
-<!-- 12 ROADMAP -->
-<section class="slide">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">12</div>
-  <div class="kicker" style="margin-top:40px">Roadmap</div>
-  <h2>From a web app to a bubble that sits over WhatsApp.</h2>
-  <div class="grid3" style="margin-top:64px; row-gap:48px">
-    <div class="card"><h3>Android floating bubble</h3><p>The Flow bubble over WhatsApp itself. Tap it, tap a message, read English.</p></div>
-    <div class="card"><h3>Share to Flow Read</h3><p>Share any voice note or message from any app straight into Flow Read.</p></div>
-    <div class="card"><h3>Real call captions</h3><p>Captions on normal phone calls, through the dialer role or an OEM partner.</p></div>
-    <div class="card"><h3>More languages</h3><p>Tamil, Telugu, Marathi, Bhojpuri and more, plus mixes of each with English.</p></div>
-    <div class="card"><h3>Offline, on-device</h3><p>On-device speech models for privacy, low data and lower cost per user.</p></div>
-    <div class="card"><h3>Speaker labels</h3><p>Who said what at the dinner table, so he can follow a group conversation.</p></div>
-  </div>
-</section>
-
-<!-- 13 CLOSE -->
-<section class="slide" style="display:flex; flex-direction:column; justify-content:center">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">13</div>
-  <div class="kicker">What's built</div>
-  <h2 style="font-size:80px">Everyone speaks. He reads.</h2>
-  <div class="grid2" style="margin-top:56px">
-    <ul class="clean">
-      <li>Working mobile web app with all three modes: Read, Live captions, Call captions</li>
-      <li>ElevenLabs Scribe for speech-to-text and ElevenLabs TTS for replies; translation on a swappable LLM (Gemini, OpenAI or Claude)</li>
-      <li>Runs from Docker; the same API runs on Vercel</li>
-    </ul>
-    <div class="card" style="border-color:var(--teal)">
-      <p style="font-size:32px; line-height:1.7"><b>Code</b> &nbsp;github.com/Jarus77/flow-read<br><b>Demo video</b> &nbsp;(YouTube link in the submission form)<br><b>Live</b> &nbsp;flow-read-kappa.vercel.app</p>
-      <p class="muted" style="margin-top:22px; font-size:25px">Our ask: introductions to delivery platforms' inclusion teams and to deaf associations, and API credits for a 100-user pilot.</p>
+  <h2>A typical user costs about $2.55 a month to serve.</h2>
+  <div style="display:grid; grid-template-columns:900px 1fr; gap:100px; margin-top:56px">
+    <table>
+      <tr><th>User</th><th>Use per day</th><th style="text-align:right; padding-right:0">Per month</th></tr>
+      <tr><td style="font-size:30px; padding:30px 18px 30px 0">Light</td><td style="font-size:27px; padding:30px 18px 30px 0">5 min of speech, 2 spoken replies</td><td style="text-align:right; padding:30px 0"><span class="serif" style="font-size:44px; color:var(--ink)">$1.20</span><br><span class="small muted">≈ ₹105</span></td></tr>
+      <tr><td style="font-size:30px; padding:30px 18px 30px 0">Typical</td><td style="font-size:27px; padding:30px 18px 30px 0">10 min of speech, 5 spoken replies</td><td style="text-align:right; padding:30px 0"><span class="serif acc" style="font-size:44px">$2.55</span><br><span class="small muted">≈ ₹225</span></td></tr>
+      <tr><td style="font-size:30px; padding:30px 18px 30px 0">Heavy<br><span class="small muted" style="font-weight:400">a delivery shift</span></td><td style="font-size:27px; padding:30px 18px 30px 0">30 min of call speech, 20 spoken replies</td><td style="text-align:right; padding:30px 0"><span class="serif" style="font-size:44px; color:var(--ink)">$8.25</span><br><span class="small muted">≈ ₹725</span></td></tr>
+    </table>
+    <div>
+      <div class="label" style="font-size:22px">Where the typical $2.55 goes (5 audio hours a month)</div>
+      <table style="margin-top:8px">
+        <tr><td style="font-weight:400; font-size:24px">Speech-to-text, 5 h x $0.20</td><td style="text-align:right; font-size:24px; padding-right:0; white-space:nowrap">$1.00</td></tr>
+        <tr><td style="font-weight:400; font-size:24px">Translation on Gemini 2.5 Flash, 4,500 chunks x ~350 tokens in, ~40 out</td><td style="text-align:right; font-size:24px; padding-right:0; white-space:nowrap">$0.92</td></tr>
+        <tr><td style="font-weight:400; font-size:24px">Spoken replies, 7,500 chars x $0.08/1k</td><td style="text-align:right; font-size:24px; padding-right:0; white-space:nowrap">$0.60</td></tr>
+        <tr><td style="font-weight:400; font-size:24px">Reply translation</td><td style="text-align:right; font-size:24px; padding-right:0; white-space:nowrap">≈ $0.03</td></tr>
+      </table>
+      <p style="font-size:24px; margin-top:26px">The same translation load costs $0.92 on GPT-4.1 mini and $2.48 on Claude Haiku 4.5.</p>
+      <p style="font-size:24px; margin-top:18px">To bring it down: cached audio for quick replies, switching the translation LLM by price, batching chunks per call, and on-device speech models later. A fair-use cap on the free tier keeps heavy use on paid seats.</p>
     </div>
   </div>
+  <div class="fn">My estimate from list prices (ElevenLabs Scribe batch $0.20/h, TTS $0.08/1k chars; Gemini 2.5 Flash $0.30/$2.50, GPT-4.1 mini $0.40/$1.60, Claude Haiku 4.5 $1/$5 per 1M tokens). Token counts per chunk are assumptions. Gemini thinking tokens bill as output, so thinking stays off. ₹88 = $1 assumed.</div>
+  <div class="pg">11</div>
+</section>
+
+<!-- 12 ROLLOUT + GTM -->
+<section class="slide">
+  <h2>I'll start at my brother's workplace, then go to the deaf community, then to employers and delivery platforms.</h2>
+  <div style="display:grid; grid-template-columns:1fr 1.1fr 1.25fr; gap:56px; margin-top:52px">
+    <div style="border-top:1.5px solid var(--accent); padding-top:18px">
+      <div class="label">Now</div>
+      <p class="serif" style="font-size:38px; color:var(--ink); line-height:1.2">My brother's workplace</p>
+      <p style="font-size:27px; margin-top:18px">He uses it every day on the real work WhatsApp group, and I fix what breaks on real Bengali, Hindi and Hinglish. The goal is that he stops copying messages into Google Translate.</p>
+    </div>
+    <div style="border-top:1.5px solid var(--ink); padding-top:18px">
+      <div class="label">0 to 6 months</div>
+      <p class="serif" style="font-size:38px; color:var(--ink); line-height:1.2">Deaf community and families</p>
+      <p style="font-size:27px; margin-top:18px">All India Federation of the Deaf, National Association of the Deaf and ISLRTC. Deaf schools and colleges, and ISL creators on YouTube and Instagram. Deaf WhatsApp and Telegram groups, and families of deaf people.</p>
+    </div>
+    <div style="border-top:1.5px solid var(--ink); padding-top:18px">
+      <div class="label">6 to 18 months</div>
+      <p class="serif" style="font-size:38px; color:var(--ink); line-height:1.2">Platforms and employers</p>
+      <p style="font-size:27px; margin-top:18px">Delivery platforms with deaf partners: Zomato (1,000+, Project ZEAL) and Blinkit (silent store, Delhi). Employers with reasonable-accommodation duties under the RPwD Act 2016, and CSR budgets to sponsor seats. The gig workforce was 7.7M in <span style="white-space:nowrap">2020-21</span> and is projected to reach 23.5M by <span style="white-space:nowrap">2029-30.</span></p>
+    </div>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; margin-top:64px; padding-top:28px; border-top:1px solid var(--rule)">
+    <p style="font-size:25px">Individuals use it free up to a fair-use cap. Employers, delivery platforms and CSR programs pay per seat (illustrative ₹299 a month).</p>
+    <p style="font-size:25px">I'll track weekly active users, minutes captioned per user, translations flagged wrong, replies sent per call, and cost per active user.</p>
+  </div>
+  <div class="fn">Zomato: 5,000+ PwD delivery partners incl. 1,000+ hearing- and speech-impaired, Oct 2025 (afaqs; SME Street). Blinkit silent store: Outlook Startup. Gig workforce: 7.7M (2020-21), projected 23.5M by 2029-30 (NITI Aayog, June 2022).</div>
+  <div class="pg">12</div>
+</section>
+
+<!-- 13 BUILT + NEXT -->
+<section class="slide">
+  <h2>The web app works today. The roadmap takes it to an Android bubble that sits over WhatsApp.</h2>
+  <div style="display:grid; grid-template-columns:700px 1fr; gap:110px; margin-top:56px">
+    <div>
+      <div class="label">Built</div>
+      <p style="font-size:27px">A working mobile web app for messages and voice notes, people talking around you, and phone calls on speaker.</p>
+      <p style="font-size:27px; margin-top:20px">ElevenLabs Scribe does the speech-to-text and ElevenLabs speaks the replies. Translation runs on a swappable LLM, Gemini Flash by default, with OpenAI or Claude as alternates.</p>
+      <p style="font-size:27px; margin-top:20px">It runs from Docker, and the same API runs on Vercel.</p>
+      <div style="margin-top:40px; border-top:1.5px solid var(--ink); padding-top:20px">
+        <p style="font-size:28px; color:var(--ink); line-height:1.7">Live: <span class="acc">flow-read-kappa.vercel.app</span><br>Code: github.com/Jarus77/flow-read<br>Demo video: YouTube link in the submission form</p>
+      </div>
+    </div>
+    <div>
+      <div class="label">Next, on the roadmap</div>
+      <ul class="plain">
+        <li>The floating bubble on Android, over WhatsApp itself. Tap it, tap a message, read English.</li>
+        <li>Share any voice note or message from any app straight into Flow Read.</li>
+        <li>Captions on normal phone calls, through the dialer role or an OEM partner.</li>
+        <li>Tamil, Telugu, Marathi, Bhojpuri and more, plus mixes of each with English.</li>
+        <li>On-device speech models for privacy, low data and lower cost per user.</li>
+        <li>Speaker labels, so he can follow who said what at the dinner table.</li>
+      </ul>
+      <p style="font-size:26px; margin-top:32px">I'm asking for introductions to delivery platforms' inclusion teams and to deaf associations, and API credits for a 100-user pilot.</p>
+    </div>
+  </div>
+  <div class="pg">13</div>
 </section>
 
 <!-- 14 SOURCES -->
-<section class="slide" style="padding-top:88px">
-  <div class="brand"><span class="dot"></span>Flow Read</div><div class="pg">14</div>
-  <div class="kicker" style="margin-top:36px">Sources</div>
-  <ol class="src" style="margin-top:12px; columns:2; column-gap:72px">
+<section class="slide" style="padding-top:80px">
+  <h2 style="font-size:48px">Sources</h2>
+  <ol class="src" style="margin-top:36px; columns:2; column-gap:80px">
     <li>MoSPI, <i>Disabled Persons in India: A Statistical Profile 2016</i> (Census 2011: 5.07M with hearing disability, 18.9% of disabled persons). mospi.gov.in</li>
     <li>NSO, <i>Persons with Disabilities in India</i>, NSS 76th round, Jul-Dec 2018, Report 583; hearing disability 296 per 100,000 as cited in Radheshyam et al., BMC Public Health. iipsindia.ac.in</li>
     <li>WHO India, World Hearing Day campaign page (~63M with significant auditory impairment, 6.3%). who.int/india/campaigns/world-hearing-day</li>
@@ -433,7 +330,8 @@ ul.clean li:before{ content:""; position:absolute; left:0; top:15px; width:16px;
     <li>The Register, 22 Apr 2022; Android Authority: Google Play ban on accessibility-based call recording; Android 10 call-audio restriction.</li>
     <li>Rights of Persons with Disabilities Act, 2016 (reasonable accommodation).</li>
   </ol>
-  <div class="fn">"est." marks estimates. Market assumptions (internet reach, SOM share, seat price, tokens per chunk, ₹88/$) are ours.</div>
+  <div class="fn">"~" and "estimate" mark estimates. The market assumptions (internet reach, SOM share, seat price, tokens per chunk, ₹88/$) are mine.</div>
+  <div class="pg">14</div>
 </section>
 
 </body>

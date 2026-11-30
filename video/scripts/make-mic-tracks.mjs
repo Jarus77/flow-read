@@ -9,7 +9,7 @@ import path from 'node:path';
 const VIDEO = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const plan = JSON.parse(readFileSync(path.join(VIDEO, 'src/plan.json'), 'utf8'));
 const D = JSON.parse(readFileSync(path.join(VIDEO, 'src/durations.json'), 'utf8'));
-export const MIC_OPEN_S = {live: 8.5, call: 2.0};
+export const MIC_OPEN_S = {live: 5.8, call: 2.0};
 const APP_SPOKEN = new Set(['call-reply-1']); // played by the app's own TTS, not the mic
 
 let sceneStart = 0;

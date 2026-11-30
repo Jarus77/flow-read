@@ -9,7 +9,9 @@
     {
      "kind": "narration",
      "id": "n01-hook",
-     "text": "My brother can't hear or speak. His employers' WhatsApp group writes in Bengali, Hindi and Hinglish. Every day, he copies each message into Google Translate, one at a time, to find out what he has to do."
+     "text": "मेरा भाई सुन और बोल नहीं सकता, पर English अच्छे से पढ़ लेता है। वो जहाँ काम करता है, उनका WhatsApp group Bengali, Hindi और Hinglish में चलता है। तो रोज़ वो हर message copy करके Google Translate में डालता है, एक-एक करके।",
+     "en": "My brother can't hear or speak, but he reads English well. The people he works for run a WhatsApp group in Bengali, Hindi and Hinglish. So every day he copies each message into Google Translate, one by one.",
+     "roman": "Mera bhai sun aur bol nahi sakta, par English achhe se padh leta hai. Woh jahan kaam karta hai, unka WhatsApp group Bengali, Hindi aur Hinglish mein chalta hai. Toh roz woh har message copy karke Google Translate mein daalta hai, ek-ek karke."
     }
    ]
   },
@@ -21,7 +23,9 @@
     {
      "kind": "narration",
      "id": "n02-problem",
-     "text": "Around deaf people in India, a lot of life happens in voice, in Bengali, Hindi, or a mix of both. Wispr Flow helps the person speaking to type. I wanted something for the person who has to read. So I built Flow Read."
+     "text": "घर पे भी सब sign language नहीं जानते, तो मैं उसे paper पे या WhatsApp पे लिख के बताता हूँ। Family functions में अक्सर कोई समझाने वाला नहीं होता, और वो अकेला पड़ जाता है। Wispr Flow लिखने वाले की मदद करता है। मुझे पढ़ने वाले के लिए कुछ चाहिए था, तो Flow Read बनाया।",
+     "en": "Not everyone at home knows sign language either, so I write things down for him, on paper or on WhatsApp. At family functions there's often no one to explain, and he gets left out. Wispr Flow helps the person who writes. I wanted something for the person who reads, so I made Flow Read.",
+     "roman": "Ghar pe bhi sab sign language nahi jaante, toh main use paper pe ya WhatsApp pe likh ke batata hoon. Family functions mein aksar koi samjhaane wala nahi hota, aur woh akela pad jaata hai. Wispr Flow likhne wale ki madad karta hai. Mujhe padhne wale ke liye kuch chahiye tha, toh Flow Read banaya."
     }
    ]
   },
@@ -31,12 +35,14 @@
    "slot": "read",
    "label": "Read",
    "sub": "Work group, voice notes",
-   "tailPad": 1.6,
+   "tailPad": 2.0,
    "items": [
     {
      "kind": "narration",
      "id": "n03-read-a",
-     "text": "This is his work group. Ranjit da writes in Bengali, Pooja in Hinglish. He taps the Flow bubble, then taps a message, and the full English appears under it. Times, floors and numbers stay as they were."
+     "text": "ये उसका काम वाला group है। Ranjit da Bengali में लिखते हैं, Pooja Hinglish में। Flow bubble दबाया, फिर message पे tap किया, और नीचे पूरा English आ गया। Time और numbers जैसे थे वैसे ही रहते हैं।",
+     "en": "This is his work group. Ranjit da writes in Bengali, Pooja in Hinglish. He taps the Flow bubble, then a message, and the full English shows up below it. Times and numbers stay exactly as they were.",
+     "roman": "Yeh uska kaam wala group hai. Ranjit da Bengali mein likhte hain, Pooja Hinglish mein. Flow bubble dabaya, phir message pe tap kiya, aur neeche poora English aa gaya. Time aur numbers jaise the waise hi rehte hain."
     },
     {
      "kind": "pause",
@@ -45,7 +51,9 @@
     {
      "kind": "narration",
      "id": "n04-read-b",
-     "text": "Voice notes work the same way. Sunil sent this one in Hindi."
+     "text": "Voice note भी ऐसे ही चलता है। ये Sunil का voice note है, Hindi में।",
+     "en": "Voice notes work the same way. This is Sunil's voice note, in Hindi.",
+     "roman": "Voice note bhi aise hi chalta hai. Yeh Sunil ka voice note hai, Hindi mein."
     },
     {
      "kind": "pause",
@@ -58,12 +66,14 @@
     },
     {
      "kind": "pause",
-     "s": 2.0
+     "s": 2.4
     },
     {
      "kind": "narration",
      "id": "n05-read-c",
-     "text": "And this one is from Ranjit da, in Bengali."
+     "text": "नीचे English आ गया। और ये Ranjit da का है, Bengali में।",
+     "en": "The English is underneath. And this one is from Ranjit da, in Bengali.",
+     "roman": "Neeche English aa gaya. Aur yeh Ranjit da ka hai, Bengali mein."
     },
     {
      "kind": "pause",
@@ -82,12 +92,14 @@
    "slot": "live",
    "label": "Live captions",
    "sub": "Family at the table",
-   "tailPad": 0.8,
+   "tailPad": 2.5,
    "items": [
     {
      "kind": "narration",
      "id": "n06-live-a",
-     "text": "At home, not everyone knows sign language. Mum is talking about a cousin's wedding. He puts the phone on the table and taps Start."
+     "text": "अब घर पे। Mummy cousin की शादी की बात कर रही हैं। उसने phone table पे रखा और Start दबाया।",
+     "en": "Now at home. Mum is talking about a cousin's wedding. He puts the phone on the table and taps Start.",
+     "roman": "Ab ghar pe. Mummy cousin ki shaadi ki baat kar rahi hain. Usne phone table pe rakha aur Start dabaya."
     },
     {
      "kind": "pause",
@@ -123,7 +135,9 @@
     {
      "kind": "narration",
      "id": "n07-live-b",
-     "text": "Each few seconds of speech becomes a large English caption, with the original line in grey underneath."
+     "text": "हर कुछ seconds की बात बड़े English caption में आ जाती है, और नीचे grey में original line।",
+     "en": "Every few seconds, what they said comes up as a big English caption, with the original line in grey below.",
+     "roman": "Har kuch seconds ki baat bade English caption mein aa jaati hai, aur neeche grey mein original line."
     }
    ]
   },
@@ -138,7 +152,9 @@
     {
      "kind": "narration",
      "id": "n08-call-a",
-     "text": "Many Zomato and Blinkit delivery partners are deaf, and customers call them with directions. With the phone on speaker, Flow Read captions the call."
+     "text": "Zomato और Blinkit के बहुत सारे delivery partners customer का call सुन नहीं पाते। यहाँ phone speaker पे है, और Flow Read call के captions दिखा रहा है।",
+     "en": "A lot of Zomato and Blinkit delivery partners can't hear customer calls. Here the phone is on speaker, and Flow Read is captioning the call.",
+     "roman": "Zomato aur Blinkit ke bahut saare delivery partners customer ka call sun nahi paate. Yahan phone speaker pe hai, aur Flow Read call ke captions dikha raha hai."
     },
     {
      "kind": "pause",
@@ -165,7 +181,9 @@
     {
      "kind": "narration",
      "id": "n09-call-b",
-     "text": "He taps a reply, and the app says it out loud in Hindi."
+     "text": "Reply पे tap किया, तो app ने Hindi में बोल दिया।",
+     "en": "He taps a reply, and the app says it out loud in Hindi.",
+     "roman": "Reply pe tap kiya, toh app ne Hindi mein bol diya."
     },
     {
      "kind": "pause",
@@ -195,19 +213,23 @@
     {
      "kind": "narration",
      "id": "n10-why",
-     "text": "Why voice? My mum and uncles are from Bihar, and typing is hard for them. But everyone can speak. So voice goes in, and he reads clear English."
+     "text": "Voice से शुरू इसलिए किया क्योंकि मेरी mummy और uncles Bihar से हैं। उनके लिए typing मुश्किल है, पर बोल तो सब लेते हैं।",
+     "en": "I started with voice because my mum and uncles are from Bihar. Typing is hard for them, but everyone can speak.",
+     "roman": "Voice se shuru isliye kiya kyunki meri mummy aur uncles Bihar se hain. Unke liye typing mushkil hai, par bol toh sab lete hain."
     }
    ]
   },
   {
    "id": "next",
    "kind": "next",
-   "tailPad": 0.6,
+   "tailPad": 0.8,
    "items": [
     {
      "kind": "narration",
      "id": "n11-next",
-     "text": "Flow Read is for deaf and hard of hearing people in India who read English, and for delivery partners who can't take a customer's call. Next, I want an Android bubble that sits on top of WhatsApp, captions for real phone calls, and models that run on the phone."
+     "text": "आगे का plan है WhatsApp के ऊपर Android bubble, और असली phone calls पे captions।",
+     "en": "Next, I want an Android bubble on top of WhatsApp, and captions on real phone calls.",
+     "roman": "Aage ka plan hai WhatsApp ke upar Android bubble, aur asli phone calls pe captions."
     }
    ]
   },
@@ -219,7 +241,9 @@
     {
      "kind": "narration",
      "id": "n12-close",
-     "text": "This is Flow Read. The code is on GitHub."
+     "text": "ये है Flow Read। Code GitHub पे है।",
+     "en": "That's Flow Read. The code is on GitHub.",
+     "roman": "Yeh hai Flow Read. Code GitHub pe hai."
     }
    ]
   }

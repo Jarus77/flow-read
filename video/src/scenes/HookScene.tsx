@@ -63,29 +63,18 @@ export const HookScene: React.FC<{scene: TimedScene}> = () => {
   const t = (frame % cycleF) / cycleF;
   const msg = MSGS[n % MSGS.length];
   const slide = lerp(t, [0.3, 0.4, 0.86, 0.96], [0, 1, 1, 0]);
-  const steps = ['Copy the message', 'Open Google Translate', 'Paste. Read. Go back.', 'Next message'];
-  const stepIdx = t < 0.3 ? 0 : t < 0.42 ? 1 : t < 0.86 ? 2 : 3;
 
   return (
     <AbsoluteFill style={{background: theme.bg, fontFamily: font, flexDirection: 'row', alignItems: 'center'}}>
-      <div style={{width: 900, paddingLeft: 150, paddingBottom: 120}}>
-        <div style={{...enter(frame, 6), fontSize: 30, color: theme.teal, fontWeight: 600, letterSpacing: 1}}>EVERY DAY, AT WORK</div>
-        <div style={{...enter(frame, 14), fontSize: 64, fontWeight: 800, color: theme.ink, lineHeight: 1.1, marginTop: 14}}>
-          One message at a time
+      <div style={{width: 1000, paddingLeft: 150, paddingBottom: 120}}>
+        <div style={{...enter(frame, 6), fontSize: 46, fontWeight: 600, color: theme.ink, lineHeight: 1.25}}>
+          Copy, open Google Translate,<br />paste, read, go back.
         </div>
-        <div style={{marginTop: 44}}>
-          {steps.map((s, i) => (
-            <div key={s} style={{fontSize: 36, padding: '10px 0', color: i === stepIdx ? theme.ink : theme.muted,
-              fontWeight: i === stepIdx ? 600 : 400, opacity: lerp(frame, [20 + i * 8, 34 + i * 8], [0, 1])}}>
-              {i + 1}. {s}
-            </div>
-          ))}
-        </div>
-        <div style={{marginTop: 40, fontSize: 30, color: theme.inkSoft, opacity: lerp(frame, [40, 55], [0, 1])}}>
-          Messages translated today: <b style={{color: theme.ink}}>{n + 1}</b>
+        <div style={{marginTop: 40, fontSize: 34, color: theme.inkSoft, opacity: lerp(frame, [40, 55], [0, 1])}}>
+          Messages today: <b style={{color: theme.ink}}>{n + 1}</b>
         </div>
       </div>
-      <div style={{flex: 1, display: 'flex', justifyContent: 'center', alignSelf: 'flex-start', marginTop: -40}}>
+      <div style={{flex: 1, display: 'flex', justifyContent: 'center', alignSelf: 'center', paddingBottom: 90}}>
         <Phone scale={0.86}>
           <div style={{display: 'flex', width: SCREEN_W * 2, height: '100%', transform: `translateX(${-slide * SCREEN_W}px)`}}>
             <ChatPanel active={n % MSGS.length} glow={lerp(t, [0.02, 0.12], [0, 1])} copyTip={lerp(t, [0.14, 0.2, 0.3, 0.34], [0, 1, 1, 0])} />
